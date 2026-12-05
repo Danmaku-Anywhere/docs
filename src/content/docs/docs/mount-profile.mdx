@@ -33,13 +33,13 @@ description: 装填配置
 基本上，如果希望匹扩展在`https://www.example.com`上生效，那么模式填写 `https://www.example.com/*` 或者 `https://*.example.com/*` 即可。
 :::
 
-拿 B站举例：
+拿腾讯视频举例：
 
-| 模式                         | 可以匹配的网址                                                                                                                                         | 说明                                          |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
-| `https://www.bilibili.com/`  | `https://www.bilibili.com/`                                                                                                                            | 仅匹配 B站首页                               |
-| `https://www.bilibili.com/*` | `https://www.bilibili.com/` <br></br> `https://www.bilibili.com/video/BV1FrCqYXEas`                                                                    | 匹配所有`https://www.bilibili.com/`开头的网址 |
-| `https://*.bilibili.com/*`   | `https://www.bilibili.com/` <br></br> `https://space.bilibili.com/114514` <br></br> `https://live.bilibili.com/35` <br></br> `https://t.bilibili.com/` | 匹配所有 B站子域名，包括动态、空间、直播等   |
+| 模式                  | 可以匹配的网址                                                                                    | 说明                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `https://v.qq.com/`   | `https://v.qq.com/`                                                                               | 仅匹配腾讯视频首页                     |
+| `https://v.qq.com/*`  | `https://v.qq.com/` <br></br> `https://v.qq.com/x/cover/abc123/def456.html`                       | 匹配所有`https://v.qq.com/`开头的网址  |
+| `https://*.qq.com/*`  | `https://v.qq.com/` <br></br> `https://www.qq.com/` <br></br> `https://news.qq.com/`              | 匹配所有 qq.com 子域名                 |
 
 其他例子：
 
