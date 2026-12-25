@@ -1,58 +1,117 @@
 ---
 title: 装填配置
-description: 装填配置
+description: 为网站启用扩展，设置生效的网址范围和查找弹幕的方式。
+sources:
+  - packages/danmaku-anywhere/src/popup/pages/config/**
+  - packages/danmaku-anywhere/src/popup/components/MountAvailabilityBanner.tsx
+  - packages/danmaku-anywhere/src/popup/hooks/useActiveTabInfo.ts
+  - packages/danmaku-anywhere/src/background/contextMenu/**
+  - packages/danmaku-anywhere/src/background/scripting/**
+  - packages/danmaku-anywhere/src/common/options/mountConfig/**
+  - packages/danmaku-anywhere/src/common/options/combinedPolicy/**
+  - packages/danmaku-anywhere/src/common/utils/matchUrl.ts
 ---
 
-装填配置是扩展的核心配置，用于指定扩展在哪些网页上生效，以及如何将弹幕装填到视频上。
+import { Aside, Steps } from '@astrojs/starlight/components'
+import { Fab } from '../../../components/Fab'
+import FixedTable from '../../../components/FixedTable.astro'
+import Shot from '../../../components/Shot.astro'
+import Ui from '../../../components/Ui.astro'
 
-同一网址最多只能有一个装填配置生效，如果有多个装填配置匹配到同一个网址，扩展会选择第一个匹配到的装填配置。
+装填配置决定扩展在哪些网站生效，以及在这些网站上如何查找弹幕。如果网站没有已启用的配置，页面上就不会显示悬浮按钮和弹幕。
 
-装填配置需要以下信息：
+## 为网站启用
 
-## 名称
+你可以从右键菜单、扩展弹窗或配置列表为网站启用扩展。三种方式都会创建一份覆盖该网站所有页面的配置，默认使用 <Ui k="integration.mode.manual.label" /> 模式。启用后，页面会自动刷新。
 
-就是一个名字，方便识别。
+<Steps>
 
-## 视频节点
+1. 打开视频网站。
 
-视频节点的选择器，用于指定视频节点。扩展会将弹幕覆盖到这个节点上并与其同步。
+2. 避开视频和链接，右键点击页面空白处，勾选 <Ui k="contextMenu.enableOnSite" />。
 
-默认为`video`，基本没有改的必要。
+3. 等页面刷新后，你会看到 <Fab />。
 
-## 适配
+</Steps>
 
-用于关联[适配规则](/docs/integration-policy)。
+如果无法使用右键菜单（例如使用安卓浏览器），可以在当前页面打开扩展弹窗，点击 <Ui k="mountPage.alert.siteNotEnabled" /> 提示栏中的 <Ui k="mountPage.alert.enable" />。
 
-## 网址（URL 模式）
+## 添加或编辑配置
 
-相当于一个白名单，只有在这些网址上扩展才会生效。
+打开扩展弹窗，切换到 <Ui k="tabs.config" />，点击 <Ui k="common.add" />，或点击已有配置开始编辑。添加配置时，扩展会根据当前标签页自动填写名称和网址。
 
-装填配置对应的网址不是单一的地址，而是一个[**模式**](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Match_patterns)，可以匹配多个网址。
+本地视频也可以使用装填配置。先用浏览器打开本地视频，再点击 <Ui k="common.add" />。
 
-:::tip
-基本上，如果希望匹扩展在`https://www.example.com`上生效，那么模式填写 `https://www.example.com/*` 或者 `https://*.example.com/*` 即可。
-:::
+<Shot name="configs" alt="装填配置列表中有三个网站，每个网站都显示自动化方式、网址模式和开关" caption="在配置列表中查看各网站的生效范围和自动化方式。" small />
 
-拿腾讯视频举例：
+<Steps>
 
-| 模式                  | 可以匹配的网址                                                                                    | 说明                                   |
-| --------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| `https://v.qq.com/`   | `https://v.qq.com/`                                                                               | 仅匹配腾讯视频首页                     |
-| `https://v.qq.com/*`  | `https://v.qq.com/` <br></br> `https://v.qq.com/x/cover/abc123/def456.html`                       | 匹配所有`https://v.qq.com/`开头的网址  |
-| `https://*.qq.com/*`  | `https://v.qq.com/` <br></br> `https://www.qq.com/` <br></br> `https://news.qq.com/`              | 匹配所有 qq.com 子域名                 |
+1. 在 <Ui k="configPage.editor.step.basicInfo" /> 中，填写便于辨认的 <Ui k="configPage.editor.name" /> 和要匹配的 <Ui k="configPage.editor.urlPatterns" />。写法见下方的[网址模式](/docs/mount-profile/#网址模式)。
 
-其他例子：
+   <Shot name="config-edit" alt="编辑器第一步中，名称为示例动画站，网址模式为 https://video.example.com/watch/*" caption="这个配置只在示例动画站的播放页生效。" small />
 
-- ip 地址：`http://10.0.0.1/*`
-- 含端口：`http://10.0.0.1:8080/*`
-- 任意端口：`http://10.0.0.1:*/*`
-- 本地服务器：`http://localhost/*`
-- 本地`mp4`文件（注意三斜杠）：`file:///*.mp4`
-  - 需要在扩展的设置中启用本地文件访问权限
-- 任意 HTTPS 地址：`https://*/*`
+   点击 <Ui k="common.next" />。
 
-:::note
-模式结尾必须包含 `/`，比如 `/`、`/*`、`/abc`，否则会提示格式错误。
-:::
+2. 在 <Ui k="configPage.editor.step.automation" /> 中选择 <Ui k="integration.mode.manual.label" />、<Ui k="integration.mode.ai.label" /> 或 <Ui k="integration.mode.xpath.label" />。三种方式的区别见[自动化](/docs/integration-policy/)。
 
-单个装填配置可以填写多个模式。
+3. 如果选择了 <Ui k="integration.mode.ai.label" />，还需在 <Ui k="configPage.editor.step.ai" /> 中选择[AI源](/docs/ai-sources/)。最后点击 <Ui k="common.save" />。
+
+</Steps>
+
+展开 <Ui k="configPage.editor.advanced" />，可以看到 <Ui k="configPage.editor.mediaQuery" />。你可以在这里用 CSS 选择器指定要装填弹幕的视频。默认值 `video` 适用于几乎所有网站，只有当弹幕出现在错误的视频上时，才需要修改。
+
+## 网址模式
+
+网址模式由协议、主机名和路径组成。`*` 可以匹配任意文字。在路径中，`*` 可以放在任意位置；在主机名中，`*` 只能放在最前面，后面要跟 `.`，例如 `*.example.com`。路径不能省略，即使没有其他路径内容，也要写上 `/`。点击 <Ui k="configPage.editor.addPattern" /> 可以为同一份配置添加多个模式。
+
+<FixedTable first="45%">
+
+| 模式 | 匹配范围 |
+| --- | --- |
+| `https://www.example.com/*` | 这个网站的所有页面。 |
+| `https://www.example.com/watch/*` | 只匹配播放页，即以 `https://www.example.com/watch/` 开头的网址。 |
+| `https://*.example.com/*` | 所有子域名，例如 `www.example.com`，但不包括 `example.com` 本身。要同时匹配主域名和所有子域名，请再添加 `https://example.com/*`。 |
+| `http://192.168.1.2:8096/*` | 自建媒体服务器。如果网址中有端口号，模式中也要写明端口号。 |
+| `http://192.168.1.2:*/*` | 该服务器上的任意端口。 |
+| `http://localhost:*/*` | 本机服务的任意端口。 |
+| `file:///*` | 本地文件。注意有三个斜杠。使用 Chrome、Edge 等 Chromium 浏览器时，还要在浏览器的扩展设置中允许本扩展访问文件网址。Firefox 没有这个设置。 |
+
+</FixedTable>
+
+<Aside type="caution">
+
+使用 [AI匹配](/docs/integration-policy/#ai匹配)时，避免填写 `https://*/*` 这类范围过大的模式。如果模式也能匹配某些大型网站的首页，扩展会关闭 AI 功能，并提示 <Ui k="integration.alert.aiDisabledTooPermissive" />。在这些大型网站上启用扩展时，自动创建的模式覆盖整个网站，也会触发这个提示。请把匹配范围缩小到播放页。手动和 XPath 模式不受影响。
+
+</Aside>
+
+### 端口号
+
+自建媒体服务器的网址通常带有端口号。省略端口号的模式只匹配默认端口，因此模式中需要写明端口号。为网站启用扩展时，自动创建的模式已包含端口号。手动填写时，请从浏览器地址栏复制网址，保留端口号。
+
+在 Firefox 中，如果网址带有端口号，悬浮按钮要等页面加载完成后才会出现，比在其他网站上稍晚一些，无需额外设置。如果页面加载完成后仍未出现悬浮按钮，你可以在同一份配置中再添加一个省略端口号的网址模式。例如，已有 `http://192.168.1.2:8096/*` 时，可以再添加 `http://192.168.1.2/*`。Firefox 不支持 `:*` 这种写法。
+
+## 顺序
+
+每个页面只使用一份配置。扩展从上往下查找，使用第一份已启用且匹配当前网址的配置。
+
+拖动配置可以调整顺序。将匹配范围较小的配置放在匹配范围较大的配置上方。
+
+## 停用与删除
+
+关闭列表中某个网站的开关，或在右键菜单中取消勾选 <Ui k="contextMenu.enableOnSite" />，就能停用该网站的配置。配置仍会保留。
+
+要删除配置，请在该配置的菜单中点击 <Ui k="common.delete" />。
+
+扩展弹窗顶部的 <Ui k="common.enable" /> 开关可以在所有网站上启用或停用扩展。
+
+## 分享码
+
+如果 XPath 配置中已有规则，可以在配置菜单中点击 <Ui k="configPage.copyShareCode" />，将分享码发给对方。分享码包含名称、网址模式和规则，不包含 <Ui k="configPage.editor.mediaQuery" />。如果网站需要特殊的 CSS 选择器，请另外告诉对方。
+
+要导入新配置，点击 <Ui k="common.add" /> 左侧的 <Ui k="configPage.importShareCode" /> 图标，粘贴分享码并确认。新配置会自动启用，请检查网址模式是否符合预期。
+
+要将规则导入已有配置，先在播放页打开悬浮面板，切换到 <Ui k="tabs.integration" />。在 <Ui k="integration.mode.xpath.label" /> 模式下，从菜单中选择 <Ui k="configPage.importShareCode" />。原配置的网址模式会保留，但原有的 XPath 规则会被替换。
+
+## 同步
+
+开启浏览器同步后，装填配置会随浏览器账号同步，XPath 规则不会同步。要在另一台设备上使用这些规则，请用分享码或[设置备份](/docs/settings/)导入。

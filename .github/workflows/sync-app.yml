@@ -1,0 +1,150 @@
+name: Sync App
+
+# After each release of the extension, redraws the pictures, updates the labels
+# that <Ui> shows, and opens or updates one PR that lists the pages to reread.
+# PRs opened with GITHUB_TOKEN don't start other workflows, so PR checks don't
+# run on it; the Cloudflare preview build still does.
+
+on:
+  schedule:
+    - cron: "47 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-app
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Look for a release the docs don't cover yet
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --repo Danmaku-Anywhere/danmaku-anywhere --json tagName --jq .tagName)
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The latest release is not tagged like v1.2.3"
+            exit 1
+          fi
+          if [[ "$tag" == "v$(jq -r .version src/data/app.json)" ]]; then
+            echo "The docs already cover $tag"
+            exit 0
+          fi
+          # Updating the PR overwrites its branch, with anything people pushed to
+          # it while rereading. Only a run by hand does that for the same release.
+          branch=$(git ls-remote origin refs/heads/sync-app)
+          if [[ -n "$branch" && "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            git fetch --quiet --depth 1 origin sync-app
+            if [[ "$tag" == "v$(git show FETCH_HEAD:src/data/app.json | jq -r .version)" ]]; then
+              echo "The sync-app branch already covers $tag"
+              exit 0
+            fi
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  sync:
+    needs: check
+    if: needs.check.outputs.tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      TAG: ${{ needs.check.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Outside the workspace, so the PR step doesn't see it.
+      - name: Get the extension
+        run: git clone --branch "$TAG" https://github.com/Danmaku-Anywhere/danmaku-anywhere.git "$RUNNER_TEMP/extension"
+
+      # The PR opens even when the steps for the pictures fail. Pictures that are
+      # missing afterwards are listed in it.
+      - name: Install a browser, fonts and ffmpeg
+        continue-on-error: true
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-noto-cjk fonts-noto-color-emoji
+          pnpm exec playwright install --with-deps chromium
+
+      # Playwright installs a Chinese font without bold, which wins without this.
+      - name: Prefer the fonts closest to those on a Mac
+        continue-on-error: true
+        run: |
+          mkdir -p ~/.config/fontconfig
+          cat > ~/.config/fontconfig/fonts.conf <<'EOF'
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+          <fontconfig>
+            <alias>
+              <family>sans-serif</family>
+              <prefer>
+                <family>Liberation Sans</family>
+                <family>Noto Sans CJK SC</family>
+              </prefer>
+            </alias>
+            <alias>
+              <family>monospace</family>
+              <prefer>
+                <family>Liberation Mono</family>
+                <family>Noto Sans Mono CJK SC</family>
+              </prefer>
+            </alias>
+          </fontconfig>
+          EOF
+
+      - name: Build the preview
+        continue-on-error: true
+        run: |
+          cd "$RUNNER_TEMP/extension"
+          pnpm install --frozen-lockfile
+          pnpm --filter "@mr-quin/danmaku-anywhere^..." build
+          pnpm --filter "@mr-quin/danmaku-anywhere" standalone:build
+
+      # A page that never stops loading would otherwise hold up the PR.
+      - name: Draw the pictures
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          (cd "$RUNNER_TEMP/extension/packages/danmaku-anywhere" && exec pnpm standalone:serve --host 127.0.0.1 --port 4183 --strictPort) &
+          curl --silent --fail --output /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:4183/
+          pnpm shots --base-url http://127.0.0.1:4183 --out "$RUNNER_TEMP/shots"
+
+      - name: Update the docs and write the report
+        run: node scripts/sync-app.ts --app-dir "$RUNNER_TEMP/extension" --tag "$TAG" --report "$RUNNER_TEMP/report.md" --shots "$RUNNER_TEMP/shots"
+
+      - name: Open or update the PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: sync-app
+          base: master
+          commit-message: "(docs) sync with extension ${{ env.TAG }}"
+          title: "(docs) sync with extension ${{ env.TAG }}"
+          body-path: ${{ runner.temp }}/report.md
+          add-paths: |
+            src/data
+            src/assets/shots
+          delete-branch: true

@@ -1,66 +1,214 @@
 ---
-title: 弹幕清单
-description: 弹幕清单
+title: 自定义弹幕源
+description: 使用 JSON 清单定义弹幕源的请求、响应处理流程和设置项。
+sources:
+  - packages/danmaku-anywhere/src/popup/pages/providers/manifestEditor.ts
+  - packages/danmaku-anywhere/src/popup/pages/providers/pages/ManifestEditorPage.tsx
+  - packages/danmaku-anywhere/src/popup/pages/providers/components/ManifestTestRunPanel.tsx
+  - packages/danmaku-anywhere/src/background/services/providers/Manifest*.ts
+  - packages/danmaku-anywhere/src/background/services/providers/blockedHosts.ts
+  - packages/danmaku-anywhere/src/background/services/providers/manifestInputs.ts
 ---
 
-弹幕的第三方来源都由一份**清单**（manifest）描述：清单是一份声明式的 JSON，用一组请求步骤（pipeline）定义如何搜索番剧、获取剧集列表和获取弹幕，运行时由扩展内置的引擎解释执行，不需要为每个网站单独写代码。
+import { Steps } from "@astrojs/starlight/components"
+import Ui from "../../../components/Ui.astro"
+import Shot from "../../../components/Shot.astro"
+
+每个弹幕源都由一份清单描述。清单是一个 JSON 文件，定义了搜索番剧、获取剧集列表和获取弹幕时发送的请求。扩展会解释执行清单，无需编写代码。编写清单需要了解 HTTP 请求和 JSON。
 
 :::note
-清单编辑器目前标注为 Beta，字段和行为都可能变化。
+此功能标为 <Ui k="providers.editor.manifest.beta" />，清单格式可能会变化。清单决定请求发往何处，请只使用可信的清单。
 :::
 
-## 目录从哪里来
+## 创建弹幕源
 
-扩展内置一份可扩展的**弹幕源目录**，目录中的清单来自 [dango](https://github.com/Danmaku-Anywhere/dango) 项目，扩展后端会在被请求时从这里拉取目录索引和清单文件并缓存（缓存约 15 分钟）。扩展每 12 小时自动检查一次，安装或更新扩展时也会检查，也可以在**弹幕源目录**页面手动点击刷新。
+<Steps>
 
-如果暂时连不上目录（比如离线），扩展会使用打包时内置的一份离线清单快照，保证没有网络的情况下扩展仍然可以使用已有的来源；一旦重新连上目录，这些离线来源会在下次同步时自动替换为目录里的最新版本。
+1. 在扩展弹窗中切换到 <Ui k="tabs.providers" />，点击 <Ui k="common.add" />，选择 <Ui k="providers.add.manifest" />。
 
-已安装的来源如果后来在目录中发布了新版本，会出现在**弹幕源**页面的**有可用更新**中，需要手动点击**更新**或**全部更新**；还没有安装的来源有新版本时会在下次同步时静默替换，不需要手动操作。
+2. 在 <Ui k="providers.editor.manifest.json" /> 中编写或粘贴清单。编辑器会实时校验内容，列出错误及对应的字段。
 
-## 添加自己的清单
+3. 出现 <Ui k="providers.editor.manifest.valid" /> 后，在 <Ui k="providers.editor.testRun.title" /> 中输入关键词并搜索。依次选择番剧和剧集，查看返回的弹幕条数。
 
-在**弹幕源**页面点击**添加**，选择**从清单创建自定义弹幕源**，进入清单编辑器：
+   <Shot name="manifest-editor" alt="编辑器中有一份最简 JSON 清单，下方显示清单有效和保存按钮，测试运行区域有关键词输入框" small />
 
-1. 在**清单 JSON**里编写或粘贴清单，编辑器会实时按清单的 JSON Schema 校验，格式错误或不满足规范时会在下方列出具体的字段路径和错误信息
-2. 校验通过后，可以用下方的**测试运行**面板，用一个关键词搜索、选择一季、选择一集、拉取弹幕，在保存前确认清单能正常工作
-3. 点击**保存**
+4. 点击 <Ui k="common.save" />。新弹幕源会出现在 <Ui k="providers.installed.title" /> 列表中，带有 <Ui k="providers.installed.custom" /> 标记，并已启用。
 
-保存后清单会立刻出现在**已安装**列表中，同时创建一个使用默认配置值的实例，不需要额外的步骤。
+</Steps>
 
-:::caution
-如果清单的 `configSchema` 中存在没有默认值的必填项，保存会被拒绝：新建的清单会自动创建一个使用默认值的实例，必填项没有默认值就无法自动创建。
-:::
+也可以在现有清单的基础上创建弹幕源。打开已安装弹幕源的菜单，选择 <Ui k="providers.editor.manifest.viewSource" />，点击 <Ui k="providers.editor.manifest.duplicate" /> 后编辑副本。目录中的弹幕源清单为只读。
 
-目录里的来源可以点击**查看源码**只读查看，不能直接编辑；点击**复制**可以复制出一份可编辑的副本，另存为一个新的自定义来源。只有自己新建或复制出来的自定义来源可以编辑或删除。
+## 完整示例
 
-## 清单的基本结构
+假设一个 API 提供以下三个接口：
 
-一份最简单的清单大致长这样：
+| 接口 | 返回 |
+| --- | --- |
+| `GET /api/shows?keyword=关键词` | `{ "shows": [{ "id": 12, "name": "示例番剧", "total": 2 }] }` |
+| `GET /api/shows/12` | `{ "episodes": [{ "id": 101, "name": "第1话", "number": 1 }] }` |
+| `GET /api/danmaku/101` | `{ "items": [{ "time": 12.5, "color": 16777215, "text": "弹幕内容" }] }` |
 
-```json
+对应的清单如下：
+
+```json wrap
 {
   "apiVersion": 1,
-  "id": "user:new-source",
-  "name": "New Source",
+  "id": "user:example",
+  "name": "示例弹幕源",
   "version": "1.0.0",
-  "hosts": ["example.com"],
-  "identityFields": []
+  "hosts": ["danmaku.example.com"],
+  "search": {
+    "inputs": ["q"],
+    "steps": [
+      {
+        "type": "http",
+        "id": "res",
+        "request": {
+          "url": "'https://danmaku.example.com/api/shows'",
+          "query": "{ 'keyword': q }"
+        }
+      }
+    ],
+    "output": "[res.shows.{ 'providerIds': { 'showId': id }, 'indexedId': $string(id), 'title': name, 'type': 'TV', 'episodeCount': total }]"
+  },
+  "episodes": {
+    "inputs": ["showId"],
+    "steps": [
+      {
+        "type": "http",
+        "id": "res",
+        "request": {
+          "url": "'https://danmaku.example.com/api/shows/' & $string(showId)"
+        }
+      }
+    ],
+    "output": "[res.episodes.{ 'providerIds': { 'episodeId': id }, 'indexedId': $string(id), 'title': name, 'episodeNumber': number }]"
+  },
+  "danmaku": {
+    "inputs": ["episodeId"],
+    "steps": [
+      {
+        "type": "http",
+        "id": "res",
+        "request": {
+          "url": "'https://danmaku.example.com/api/danmaku/' & $string(episodeId)"
+        }
+      }
+    ],
+    "output": "[res.items.{ 'p': $string(time) & ',1,' & $string(color), 'm': text }]"
+  }
 }
 ```
 
-- `id`：清单的唯一标识，只能以小写字母开头，后面可以跟字母、数字和 `_:.-`
-- `name`、`version`：显示名称和版本号
-- `hosts`：允许请求的域名，可以是具体域名、`*.example.com` 通配符，或 `*`（任意域名，用于像弹弹play这样地址由用户自己填写的来源）；不能是本机或内网地址
-- `identityFields`：目前的清单格式仍要求这个字段，填 `[]` 即可。扩展不会读取它：番剧归属于获取它的那个来源实例，与实例的配置内容无关
+## 流程如何执行
 
-在这个基础上，还可以声明：
+`search`、`episodes` 和 `danmaku` 分别定义三个流程。每个流程用 `inputs` 声明所需的输入名称，按顺序执行 `steps` 中的步骤，最后用 `output` 返回结果。
 
-- `search`、`episodes`、`danmaku`：分别定义搜索、获取剧集列表和获取弹幕的请求步骤
-- `season`：重新获取已保存番剧的最新信息
-- `parseUrl`：把一个网址解析成番剧和剧集信息，用于[地址解析](/docs/danmaku)
-- `configSchema`：定义这个来源需要用户填写的配置项（遵循 JSON Schema），扩展会据此自动生成设置表单
-- `loginProbe`：探测当前是否已登录
-- `cookieSet`：声明登录入口地址，配合 `loginProbe` 使用，点击扩展弹窗中**可选登录**下的**登录**按钮即可打开该地址
-- `locales`：为以上字段提供其他语言的翻译
+`url`、`query`、`output` 等字段的值都按 [JSONata](https://jsonata.org) 表达式求值。要使用固定字符串，需要在 JSON 字符串内再加一对单引号，例如 `"'https://danmaku.example.com/api'"`。
 
-清单的完整字段和请求步骤写法可以参考 [dango](https://github.com/Danmaku-Anywhere/dango) 项目里已有的清单。
+每一步的结果保存在该步骤的 `id` 对应的变量中。后续表达式可以用 `res.shows` 这样的写法读取结果。输出列表时，用 `[ ]` 包住表达式，确保只有一项时仍返回数组。
+
+`search` 返回的每条番剧记录中的 `providerIds` 会作为 `episodes` 的输入。`episodes` 返回的每条剧集记录中的 `providerIds` 会作为 `danmaku` 的输入。
+
+| 流程 | 输入 | 输出 |
+| --- | --- | --- |
+| `search` | `q`：搜索关键词 | 番剧数组。必填 `providerIds`、`indexedId`、`title`、`type`，可选 `episodeCount`、`year`、`imageUrl`。 |
+| `episodes` | 番剧的 `providerIds` | 剧集数组。必填 `providerIds`、`indexedId`、`title`。建议提供 `episodeNumber`，扩展会在自动匹配时用它查找对应集数。如果没有提供，扩展会尝试从标题中识别集数。 |
+| `danmaku` | 剧集的 `providerIds` | 弹幕数组。`p` 的格式为 `时间,模式,颜色`，`m` 为弹幕文字。 |
+
+`indexedId` 必须是字符串，在当前弹幕源内保持唯一且稳定。
+
+弹幕模式 `1` 表示滚动，`4` 表示底部，`5` 表示顶部，`6` 表示逆向滚动。颜色使用十进制数值。
+
+`steps` 支持以下步骤类型：
+
+| 类型 | 用途 |
+| --- | --- |
+| `http` | 发送一次请求。 |
+| `assign` | 计算并保存中间值。 |
+| `forEach` | 对数组中的每一项分别发送请求，适用于分页或分段获取弹幕。用 `concurrency` 控制并发数，用 `throttleMs` 控制请求间隔。 |
+
+默认按 JSON 解析响应。要使用其他格式，将 `request` 中的 `format` 设为 `xml`、`text` 或 `jsonp`。
+
+## 添加设置项
+
+用 `configSchema` 按 JSON Schema 声明设置项。扩展会据此生成设置表单，表达式可以按名称读取各项的值，例如 `"url": "baseUrl & '/api/shows'"`。`parseUrl` 流程无法读取设置项。
+
+```json wrap
+{
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "baseUrl": {
+        "type": "string",
+        "title": "服务地址",
+        "default": "https://danmaku.example.com"
+      }
+    }
+  }
+}
+```
+
+如果有必填项未提供 `default`，清单将无法保存。
+
+## 解析视频链接
+
+同时定义 `urlMatch` 和 `parseUrl`，即可在搜索页[粘贴视频链接](/docs/search/#粘贴视频链接)获取弹幕。
+
+`path` 正则表达式中的命名捕获组会成为 `parseUrl` 的输入。输出包含 `seasonInsert` 和 `episodeMeta`。前者的结构与一条番剧搜索结果相同，后者的结构与一条剧集记录相同。例如：
+
+```json wrap
+{
+  "urlMatch": [
+    { "host": "video.example.com", "path": "^/play/(?<showId>\\d+)/(?<number>\\d+)" }
+  ],
+  "parseUrl": {
+    "inputs": ["showId", "number"],
+    "steps": [
+      {
+        "type": "http",
+        "id": "res",
+        "request": {
+          "url": "'https://danmaku.example.com/api/shows/' & showId"
+        }
+      }
+    ],
+    "output": "{ 'seasonInsert': { 'providerIds': { 'showId': res.id }, 'indexedId': $string(res.id), 'title': res.name, 'type': 'TV' }, 'episodeMeta': res.episodes[$string(number) = $$.number].{ 'providerIds': { 'episodeId': id }, 'indexedId': $string(id), 'title': name, 'episodeNumber': number } }"
+  }
+}
+```
+
+## 请求限制
+
+- 只能向 `hosts` 允许的主机发送请求。可以填写完整主机名、`*.example.com` 这样的通配符域名，或用 `*` 允许任意主机。`*.example.com` 不包含 `example.com` 本身。
+- `hosts` 中不能直接填写 `localhost` 或局域网地址。要使用自建服务，请在 `hosts` 中填写 `*`。<Ui k="providers.editor.testRun.title" /> 无法访问本机和局域网地址，请保存后到搜索页测试。
+- `headers` 中不能包含 `Cookie`、`Authorization`、`Host`、`Origin`、`Referer` 或 `User-Agent`。其中 `Origin`、`Referer` 和 `User-Agent` 可以在 `rewriteHeaders` 中设置。
+- 请求默认不携带 Cookie。
+- 扩展会屏蔽部分网站。清单中包含这些网站时，扩展会拒绝该清单。
+
+## 修改与备份
+
+打开自定义弹幕源的菜单，选择 <Ui k="providers.editor.manifest.viewSource" /> 即可编辑清单。首次保存后，`id` 无法修改。
+
+删除自定义弹幕源时，清单也会一并删除。已下载的弹幕会保留，但无法刷新。
+
+自定义清单仅保存在当前设备上，不会通过浏览器同步，也不包含在设置备份中。请自行备份清单的 JSON 文件。
+
+## 字段参考
+
+| 字段 | <span class="whitespace-nowrap">必填</span> | 说明 |
+| --- | --- | --- |
+| `apiVersion` | 是 | 目前为 `1`。 |
+| `id` | 是 | 以字母开头，可包含字母、数字和 `_:.-`。 |
+| `name` | 是 | 弹幕源的显示名称。 |
+| `version` | 是 | 清单版本，例如 `1.0.0`。 |
+| `hosts` | 是 | 允许向其发送请求的域名。 |
+| `search`、`episodes`、`danmaku` | 否 | 搜索番剧、获取剧集列表和获取弹幕的流程。省略某个流程时，弹幕源不提供对应功能。 |
+| `configSchema` | 否 | 用 JSON Schema 定义的设置项。 |
+| `urlMatch`、`parseUrl` | 否 | 视频链接匹配规则和解析流程。 |
+| `season` | 否 | 重新获取番剧信息的流程。 |
+| `loginProbe`、`cookieSet` | 否 | 登录状态检测和登录地址。 |
+| `minEngineVersion` | 否 | 运行清单所需的最低引擎版本。 |
+| `locales` | 否 | 弹幕源名称和设置项的其他语言译文。 |
+
+目录中各弹幕源的清单和完整的字段定义见 [dango](https://github.com/Danmaku-Anywhere/dango)。

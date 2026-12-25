@@ -1,0 +1,143 @@
+---
+title: 设置与备份
+description: 快捷键、播放器设置、备份与恢复、数据管理和高级设置。
+sources:
+  - packages/danmaku-anywhere/src/popup/pages/options/**
+  - packages/danmaku-anywhere/src/common/settings/settingConfigs.ts
+  - packages/danmaku-anywhere/src/common/options/extensionOptions/**
+  - packages/danmaku-anywhere/src/common/options/bindOptionStores.ts
+  - packages/danmaku-anywhere/src/background/services/backup/**
+  - packages/danmaku-anywhere/src/background/services/DataManagementService.ts
+  - packages/danmaku-anywhere/src/background/services/debugFile/**
+  - packages/danmaku-anywhere/src/common/telemetry/**
+  - packages/danmaku-anywhere/src/background/alarm/AlarmManager.ts
+  - packages/danmaku-anywhere/src/content/controller/ui/floatingPanel/pages/debug/**
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components'
+import Shot from '../../../components/Shot.astro'
+import Ui from '../../../components/Ui.astro'
+
+点击扩展弹窗右上角的齿轮按钮，打开 <Ui k="optionsPage.name" />。在非安卓设备上，也可以点击悬浮面板中的齿轮按钮进入设置。
+
+<Shot name="options" small alt="设置首页，选项分为播放、数据和通用三组" caption="设置首页的播放、数据和通用选项。" />
+
+要调整弹幕外观，见[弹幕设置](/docs/styles/)。
+
+## 快捷键
+
+<Shot name="hotkeys" small alt="快捷键页面列出五项操作及各自的组合键" caption="点击已有的组合键即可修改。" />
+
+| 操作 | 默认快捷键 |
+| --- | --- |
+| <Ui k="optionsPage.hotkeys.toggleEnableDanmaku" /> | Shift + B |
+| <Ui k="optionsPage.hotkeys.togglePip" /> | Shift + P |
+| <Ui k="optionsPage.hotkeys.refreshComments" /> | Shift + R |
+| <Ui k="optionsPage.hotkeys.unmountComments" /> | Shift + U |
+| <Ui k="optionsPage.hotkeys.openSearchPanel" /> | Alt + K（Mac 上为 Option + K） |
+
+打开 <Ui k="optionsPage.pages.hotkeys" />，点击要修改的组合键，然后按下新的组合键。点击 × 可以移除快捷键，之后可通过 <Ui k="optionsPage.hotkeys.addHotkey" /> 重新设置。
+
+如果两项操作使用了相同的组合键，扩展不会提示冲突。设置后请检查是否有重复。
+
+快捷键只在已启用扩展的页面上生效。在文本框中输入时，只有 <Ui k="optionsPage.hotkeys.openSearchPanel" /> 的快捷键可用。如果在嵌入式播放器中按快捷键没有反应，先点击页面空白处再试。
+
+## 播放器设置
+
+<Ui k="optionsPage.pages.player" /> 决定视频画面上显示哪些控件和信息。
+
+<Shot name="options-player" small alt="播放器设置页面中的四个开关" caption="可以分别控制跳过按钮、信息面板、弹幕密度图和时间偏移控件。" />
+
+| 选项 | 作用 |
+| --- | --- |
+| <Ui k="optionsPage.player.showSkipButton" /> | 根据弹幕中的时间提示显示[跳过按钮](/docs/player/#跳过按钮)。默认开启。 |
+| <Ui k="optionsPage.infoPanel.enabled" /> | 在[信息面板](/docs/player/#信息面板)中显示匹配结果和弹幕来源。默认关闭。 |
+| <Ui k="optionsPage.player.showDanmakuTimeline" /> | 在视频底部显示[弹幕密度图](/docs/player/#弹幕密度图)。默认开启。 |
+| <Ui k="optionsPage.player.showOffsetChip" /> | 显示用于[对齐弹幕](/docs/player/#对齐弹幕)的时间偏移控件。默认开启。 |
+
+## 备份与恢复
+
+<Shot name="backup" small alt="备份页面中的本地导出、导入选项和云备份登录入口" caption="本地备份可直接导出和导入，云备份需要登录。" />
+
+备份包含通用设置、弹幕外观和过滤规则、装填配置、自动化规则、[弹幕源](/docs/danmaku/)、[AI源](/docs/ai-sources/)以及本地弹幕的命名规则。
+
+弹幕库、关注的番剧、自定义弹幕源的清单、标题映射、搜索历史和登录状态不在备份中。如果需要迁移弹幕，请从[弹幕库](/docs/library/)导出。
+
+<Aside type="caution">
+
+备份中的弹幕源和 AI源配置以明文保存，包括你填写的 API 密钥。请勿将备份文件发给他人或公开发布。使用云备份时，同样的内容会上传到本项目的服务器。
+
+</Aside>
+
+### 本地备份
+
+打开 <Ui k="optionsPage.pages.backup" />，点击 <Ui k="optionsPage.backup.exportToFile" /> 右侧的 <Ui k="optionsPage.backup.export" />，浏览器会下载一个 JSON 文件。
+
+要恢复设置，点击 <Ui k="optionsPage.backup.importFromFile" /> 右侧的 <Ui k="optionsPage.backup.import" />，选择备份文件并确认。恢复备份会覆盖当前设置。如果需要保留当前设置，请先导出一份备份。
+
+### 云备份
+
+在备份页面点击 <Ui k="optionsPage.backup.goToSignIn" />，用电子邮箱注册账号或登录。然后回到备份页面，点击 <Ui k="optionsPage.backup.cloudBackupCreate" />。每次备份都需要手动操作，云端只保留最近 3 份。
+
+要恢复到之前的设置，在 <Ui k="optionsPage.backup.cloudRevisions" /> 中找到要使用的备份，点击 <Ui k="common.restore" />。
+
+账号仅用于云备份，其他功能无需登录即可使用。
+
+## 数据管理
+
+<Shot name="data" small alt="数据管理页面中自动清理已关闭，保留天数为 30 天，危险操作区域已收起" caption="数据管理页面中的自动清理设置和危险操作入口。" />
+
+### 自动清理旧弹幕
+
+自动清理默认关闭。要定期删除长时间未更新的已下载弹幕，请按以下步骤设置。
+
+<Steps>
+
+1. 打开 <Ui k="optionsPage.pages.dataManagement" />，开启 <Ui k="optionsPage.retentionPolicy.enabled" />。
+2. 在 <Ui k="optionsPage.retentionPolicy.deleteEpisodesAfter" /> 中设置保留天数。
+3. 点击 <Ui k="common.apply" />，否则修改不会保存。
+
+</Steps>
+
+开启后，扩展会在每天零点清理一次，删除已下载且超过保留天数未更新的剧集弹幕。保留天数从上次下载或刷新弹幕时算起，观看视频不会重新计时。<Ui k="danmaku.local" /> 不参与自动清理。
+
+如果不想等到零点，可以在应用设置后点击 <Ui k="optionsPage.retentionPolicy.purgeNow" />。未开启自动清理时，此按钮不可用。扩展会先显示将要删除的剧集数量，确认后再删除。
+
+### 清空弹幕库
+
+展开 <Ui k="optionsPage.dataManagement.dangerZone" />，选择 <Ui k="optionsPage.dataManagement.wipeDanmakuData" />，会删除所有已下载的弹幕、番剧记录、标题映射和关注的番剧。
+
+<Ui k="danmaku.local" /> 默认保留。勾选 <Ui k="optionsPage.dataManagement.wipeData.includeCustomEpisodes" /> 后，这些弹幕也会一并删除。清空操作无法撤销。
+
+## 语言与主题
+
+在 <Ui k="optionsPage.language" /> 中可以选择中文或 English。点击扩展弹窗右上角的主题按钮，可以在跟随系统、深色和浅色之间切换。
+
+## 高级设置
+
+<Shot name="advanced" small alt="高级设置中行为、隐私和诊断三组的部分开关" caption="高级设置中的行为、隐私和诊断选项。" />
+
+| 选项 | 作用 |
+| --- | --- |
+| <Ui k="optionsPage.enableFullscreenInteraction" /> | 全屏播放时仍可使用悬浮按钮和画面上的控件。默认开启。 |
+| <Ui k="optionsPage.matchLocalDanmaku" /> | 自动匹配时也查找本地弹幕。默认开启。 |
+| <Ui k="optionsPage.showFloatingButton" /> | 在页面上显示悬浮按钮。默认开启。 |
+| <Ui k="optionsPage.searchUsingSimplified" /> | 搜索时将繁体中文关键词转换为简体中文。默认关闭。 |
+| <Ui k="optionsPage.autoBookmark" /> | 一集播放到一半时自动关注番剧，以便提前加载下一集的弹幕。默认关闭。 |
+| <Ui k="optionsPage.enableAnalytics" /> | 发送扩展的使用数据。默认开启。 |
+| <Ui k="optionsPage.restrictInitiatorDomain" /> | 扩展的网络规则仅对扩展自身发起的请求生效。默认开启，建议保持开启。 |
+| <Ui k="optionsPage.debugLogging" /> | 记录详细日志并增加调试选项卡，供排查问题时使用。默认关闭。 |
+
+### 使用数据
+
+扩展默认会向 Microsoft Clarity 发送使用数据，记录你如何使用扩展，包括你搜索的关键词、粘贴到搜索框中解析的视频链接，以及已启用扩展的网页上的内容和操作。完整说明见[使用数据](/faq/#使用数据)。
+
+要停止发送使用数据，关闭 <Ui k="optionsPage.enableAnalytics" />。对于已打开的页面，刷新后设置才会生效。
+
+### 提交调试数据
+
+反馈问题时，如果需要提供调试数据，点击 <Ui k="optionsPage.uploadDebugData" /> 旁的 <Ui k="optionsPage.submit" />。
+
+扩展会将日志、扩展设置、装填配置、自动化规则和弹幕源配置上传到本项目的服务器。弹幕源配置包含你填写的密钥和请求头。上传的内容不包含 AI源配置。
+
+提交成功后，屏幕上会显示一个 ID，约 10 秒后消失。点击提示中的 <Ui k="common.copy" />，将这个 ID 附在问题反馈中。

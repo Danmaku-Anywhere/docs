@@ -40,7 +40,12 @@ export const SandboxedPreview = ({
     })
 
     const baseStyle = doc.createElement('style')
+    // An iframe is only see-through while its color scheme matches the one set
+    // on the iframe element.
     baseStyle.textContent = `
+      :root {
+        color-scheme: light !important;
+      }
       html, body { 
         margin: 0; 
         padding: 0; 
@@ -57,7 +62,7 @@ export const SandboxedPreview = ({
     <iframe
       ref={iframeRef}
       className={className}
-      style={style}
+      style={{ colorScheme: 'light', ...style }}
       title="Sandboxed Preview"
     >
       {mountNode && createPortal(children, mountNode)}
