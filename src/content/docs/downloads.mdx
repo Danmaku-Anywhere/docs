@@ -1,32 +1,70 @@
 ---
 title: 下载
-description: 下载 Danmaku Anywhere 安装包
+description: 从浏览器商店安装扩展，或下载安装包手动安装。
+sources:
+  - packages/danmaku-anywhere/manifest.ts
+  - .github/workflows/release.yml
+  - .github/workflows/build-extension.yml
 ---
 
-import { LatestBuilds } from "../../components/downloads/LatestBuilds";
+import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components'
+import { LatestBuilds } from '../../components/downloads/LatestBuilds'
 
-## 商店安装 (推荐)
+## 从商店安装
 
-最简单、最安全的安装方式。能够自动获取更新。
+推荐使用这种方式，扩展会自动更新。
 
-### 桌面端
+| 浏览器 | 安装地址 |
+| :--- | :--- |
+| Chrome、Opera | [Chrome 应用商店](https://chromewebstore.google.com/detail/danmaku-anywhere/jnflbkkmffognjjhibkjnomjedogmdpo?hl=zh) |
+| Edge | [Edge 加载项](https://microsoftedge.microsoft.com/addons/detail/danmaku-anywhere/alcoddhlgdbhlljlnhckhomdcgbnmanf) |
+| Firefox（桌面端和安卓） | [Firefox 附加组件](https://addons.mozilla.org/zh-CN/firefox/addon/danmaku-anywhere/) |
+| 其他安卓浏览器 | 没有商店版本，请[手动安装](#手动安装) |
 
-| 浏览器                    | 安装方式                                                                                                                                                                                                                           |
-| :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Chrome / Edge / Opera** | [Chrome 商店](https://chromewebstore.google.com/detail/danmaku-anywhere/jnflbkkmffognjjhibkjnomjedogmdpo?hl=zh) / [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/danmaku-anywhere/alcoddhlgdbhlljlnhckhomdcgbnmanf) |
-| **Firefox**               | [Firefox Add-ons](https://addons.mozilla.org/zh-CN/firefox/addon/danmaku-anywhere/)                                                                                                                                                |
-| **Safari**                | 不支持                                                                                                                                                                                                                             |
+不支持 Safari 和 iOS。
 
-### 移动端
+## 手动安装
 
-| 系统        | 浏览器                     | 安装方式                                                                            |
-| :---------- | :------------------------- | :---------------------------------------------------------------------------------- |
-| **Android** | Firefox                    | [Firefox Add-ons](https://addons.mozilla.org/zh-CN/firefox/addon/danmaku-anywhere/) |
-| **Android** | Edge Canary / Kiwi / Lemur | 下载下面的 crx 文件手动安装                                                         |
-| **iOS**     | Safari                     | 不支持                                                                              |
+如果无法访问商店，或想试用预览版，可以下载[安装包](#安装包)手动安装。手动安装的版本不会自动更新。
 
-## 手动安装 (及预览版)
+<Aside type="caution">
 
-如果您无法访问商店，或者想要尝试最新的功能（预览版），可以在此下载安装包。
+不要同时启用商店版本和手动安装的版本。两个版本的数据互相独立，切换前请先导出[设置备份](/docs/settings/)和需要保留的[弹幕](/docs/library/)。
+
+</Aside>
+
+<Tabs>
+  <TabItem label="Chrome、Edge、Opera">
+
+    <Steps>
+
+    1. 下载 `.zip` 文件，解压到一个固定的文件夹。
+    2. 打开浏览器的扩展管理页面，开启开发者模式。
+    3. 点击**加载未打包的扩展程序**，选择解压时指定的文件夹。Edge 和 Opera 上的按钮名称可能略有不同。
+
+    </Steps>
+
+    安装后不要删除或移动这个文件夹。
+
+  </TabItem>
+  <TabItem label="安卓">
+
+    下载 `.crx` 文件，在支持安装 crx 的浏览器中打开扩展管理页面，选择该文件安装。
+
+    Edge Canary、Lemur 等浏览器支持安装 crx。安装入口的位置因浏览器而异。
+
+  </TabItem>
+  <TabItem label="Firefox">
+
+    请优先从商店安装。`.zip` 文件未经签名，正式版 Firefox 只能临时加载该扩展，重启浏览器后扩展就会失效。
+
+    如需临时加载，打开 `about:debugging#/runtime/this-firefox`，点击**临时加载附加组件**，选择下载的 `.zip` 文件。
+
+  </TabItem>
+</Tabs>
+
+## 安装包
 
 <LatestBuilds client:load />
+
+安装完成后，见[快速上手](/getting-started/)。

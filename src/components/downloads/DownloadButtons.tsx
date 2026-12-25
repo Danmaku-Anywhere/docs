@@ -1,5 +1,10 @@
 import type { Asset } from './types.ts'
 
+const LARGE =
+  'inline-flex justify-center rounded-lg bg-accent-600 px-5 py-2 text-white no-underline hover:bg-accent-700'
+const SMALL =
+  'rounded-md border border-current px-2 py-0.5 text-center text-xs font-semibold whitespace-nowrap text-accent-600 no-underline dark:text-accent-300'
+
 export const DownloadButtons = ({
   assets,
   type,
@@ -16,7 +21,7 @@ export const DownloadButtons = ({
       return (
         <a
           href={chromeZip.browser_download_url}
-          className="daisy-btn daisy-btn-xs daisy-btn-outline daisy-btn-primary"
+          className={SMALL}
           title="下载 Chrome/Edge 压缩包"
         >
           Chrome (.zip)
@@ -27,7 +32,7 @@ export const DownloadButtons = ({
       return (
         <a
           href={firefoxZip.browser_download_url}
-          className="daisy-btn daisy-btn-xs daisy-btn-outline daisy-btn-secondary"
+          className={SMALL}
           title="下载 Firefox 压缩包"
         >
           Firefox (.zip)
@@ -38,10 +43,10 @@ export const DownloadButtons = ({
       return (
         <a
           href={chromeCrx.browser_download_url}
-          className="daisy-btn daisy-btn-xs daisy-btn-outline daisy-btn-info"
+          className={SMALL}
           title="下载 Android CRX"
         >
-          Edge Canary (.crx)
+          安卓 (.crx)
         </a>
       )
     }
@@ -53,12 +58,12 @@ export const DownloadButtons = ({
       {chromeZip && (
         <a
           href={chromeZip.browser_download_url}
-          className="daisy-btn daisy-btn-primary daisy-join-item py-1 px-4 h-auto"
+          className={LARGE}
         >
           <span className="flex flex-col items-center">
             <span>Chrome / Edge</span>
             <span className="text-xs opacity-70 font-normal">
-              桌面端 (.zip)
+              桌面端 .zip
             </span>
           </span>
         </a>
@@ -66,23 +71,23 @@ export const DownloadButtons = ({
       {chromeCrx && (
         <a
           href={chromeCrx.browser_download_url}
-          className="daisy-btn daisy-btn-info daisy-join-item text-white py-1 px-4 h-auto"
+          className={LARGE}
         >
           <span className="flex flex-col items-center">
-            <span>Edge Canary (安卓)</span>
-            <span className="text-xs opacity-70 font-normal">安卓 (.crx)</span>
+            <span>安卓浏览器</span>
+            <span className="text-xs opacity-70 font-normal">.crx</span>
           </span>
         </a>
       )}
       {firefoxZip && (
         <a
           href={firefoxZip.browser_download_url}
-          className="daisy-btn daisy-btn-secondary daisy-join-item py-1 px-4 h-auto"
+          className={LARGE}
         >
           <span className="flex flex-col items-center">
             <span>Firefox</span>
             <span className="text-xs opacity-70 font-normal">
-              桌面/安卓 (.zip)
+              仅临时载入 .zip
             </span>
           </span>
         </a>

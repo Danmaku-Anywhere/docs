@@ -76,6 +76,13 @@ export const DanmakuPlayground = () => {
               gradient={{ start: '#ffff00', end: '#ff0000', stroke: true }}
               style={{ top: '60%', left: '20%' }}
             />
+            <MockDanmaku
+              text="哈哈哈哈"
+              mode="rtl"
+              color="#ffffff"
+              collapse={{ label: '哈哈哈', count: 12 }}
+              style={{ top: '72%', left: '65%' }}
+            />
           </SandboxedPreview>
         </div>
 

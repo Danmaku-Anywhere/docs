@@ -1,68 +1,82 @@
 ---
 title: 快速上手
-description: 快速上手
+description: 安装扩展后，在视频网站上启用扩展，搜索并装填弹幕。
+sources:
+  - packages/danmaku-anywhere/src/popup/components/MountAvailabilityBanner.tsx
+  - packages/danmaku-anywhere/src/background/contextMenu/**
+  - packages/danmaku-anywhere/src/background/scripting/MountConfigTabReloader.ts
+  - packages/danmaku-anywhere/src/content/controller/ui/floatingButton/**
+  - packages/danmaku-anywhere/src/content/controller/ui/floatingPanel/pages/search/**
+  - packages/danmaku-anywhere/_locales/**
 ---
 
-import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
-import { Fab } from "../../components/Fab";
+import { Aside, CardGrid, LinkCard, Steps, TabItem, Tabs } from '@astrojs/starlight/components'
+import Clip from '../../components/Clip.astro'
+import Ui from '../../components/Ui.astro'
+import { Fab } from '../../components/Fab'
 
-欢迎使用**弹幕任何地方**！按照以下步骤完成首次配置并在你的视频网站上显示弹幕。
+如果还没有安装扩展，请先[下载](/downloads/)。
 
-:::note[安装]
-如果你还没有安装扩展，请前往 [下载](/downloads)
-:::
-
-<a id="first-time"></a>
 ## 首次使用
 
 <Steps>
 
-1. 确保你已经安装了**弹幕任何地方**扩展
+1. 打开视频播放页，为当前网站启用扩展。
 
-2. 打开你想要显示弹幕的视频网站，在网页空白处右键，点击**为当前站点添加配置**
+   <Tabs syncKey="platform">
+     <TabItem label="桌面端">
 
-   <img src="/add-config-button.webp" height="33px" width="303px" />
+       右键点击网页空白处，勾选 <Ui k="contextMenu.enableOnSite" />。
 
-   安卓端由于没有右键菜单，可以前往**扩展弹窗 - 装填配置**中添加配置，详见[装填配置](/docs/mount-profile)
+       右键点击视频画面、链接或图片时，菜单中不会显示这一项。你也可以按安卓端的方法操作。
 
-3. <div>
-     网页刷新后，左下角会出现
-     <Fab />
-     按钮
-   </div>
+     </TabItem>
+     <TabItem label="安卓">
 
-4. 点击<Fab />打开悬浮面板，在**搜索番剧**页中搜索你想要播放的剧集并下载弹幕
+       在浏览器菜单中打开扩展弹窗，点击 <Ui k="mountPage.alert.siteNotEnabled" /> 旁边的 <Ui k="mountPage.alert.enable" />。
 
-5. 在**弹幕库**页中装填已下载的弹幕，装填的弹幕会显示在页面中的视频上
+     </TabItem>
+   </Tabs>
+
+   页面会自动刷新。每个网站只需启用一次。自建媒体服务器的启用方法相同。
+
+2. 页面刷新后，左下角附近会出现悬浮按钮 <Fab />。点击按钮打开悬浮面板。如果未看到悬浮按钮，见[看不到悬浮按钮](/faq/#看不到悬浮按钮)。
+
+3. 在 <Ui k="tabs.search" /> 中输入番剧名称，点击 <Ui k="searchPage.search" />。
+
+4. 在搜索结果中选择番剧，再点击正在播放的剧集。扩展会下载弹幕并装填到视频上。
+
+5. 看到绿色的 <Fab mounted /> 按钮时，弹幕就已装填。播放视频即可看到弹幕。
 
 </Steps>
 
-:::caution
-**不要在短时间内从单个源大量下载弹幕，滥用可能导致你的 IP 或账号被提供方封禁。**
+<Clip name="clip-search" alt="在悬浮面板中搜索番剧，选择第 5 话，弹幕随即出现在视频画面上。" />
 
-如果需要批量下载弹幕，请使用其他方法获取弹幕后通过导入的方式导入弹幕。
-:::
+<Aside type="caution">
 
-## 遇到问题？
+不要在短时间内大量下载弹幕。弹幕源可能因此限制你的 IP 地址。如果需要大量弹幕，请通过其他方式获取弹幕文件后再[导入](/docs/library/)。
 
-查看[常见问题](/faq)或[反馈问题](#contact)
+</Aside>
 
-## 下一步
+## 接下来
 
-### 启用或禁用弹幕源
+### 自动装填弹幕
 
-安装扩展后默认启用**弹弹play**和**腾讯视频**。在扩展弹窗的**弹幕源**页面，你可以启用或禁用弹幕源，也可以从**弹幕源目录**导入 MacCMS 等来源。点击**添加**，可以选择**弹弹play 兼容服务器**或**从清单创建自定义弹幕源**。详见[弹幕源](/docs/danmaku)。
+如果不想每集都手动搜索，在悬浮面板中点击 <Ui k="tabs.integration" /> → <Ui k="integration.mode.ai.label" />。内置的 AI 无需设置。如果出现提示 <Ui k="integration.alert.aiDisabledTooPermissive" />，见[AI 无法使用](/faq/#ai-无法使用)。
 
-### 自动化
+扩展会识别正在播放的番剧和集数，自动查找并装填弹幕。换到下一集时，扩展会重新匹配。
 
-手动搜索和装填弹幕的操作比较繁琐，悬浮面板的**自动化**页可以自动完成这两个步骤，详见[自动化](/docs/integration-policy)。
+<Clip name="clip-match" alt="点击下一话后，扩展自动匹配新一集并装填弹幕。" />
 
-### 为更多的网站添加装填配置
+如果 AI 识别不准确，可以改用 XPath 规则。见[自动化](/docs/integration-policy/)。
 
-可以在**扩展弹窗 - 装填配置**中添加配置，详见[装填配置](/docs/mount-profile)
+### 更多设置
 
-<a id="contact"></a>
-## 问题反馈
+<CardGrid>
+  <LinkCard title="对齐弹幕与视频" description="弹幕提前或延后时，拖动画面上的控件调整时间。" href="/docs/player/" />
+  <LinkCard title="调整弹幕样式" description="调整字体大小、不透明度和速度，屏蔽或折叠弹幕。" href="/docs/styles/" />
+  <LinkCard title="添加弹幕源" description="搜索不到弹幕时，导入更多弹幕源。" href="/docs/danmaku/" />
+  <LinkCard title="导入自己的弹幕文件" description="导入 XML、JSON、ZIP 文件或整个文件夹。" href="/docs/library/" />
+</CardGrid>
 
-- [Github Issues](https://github.com/Danmaku-Anywhere/danmaku-anywhere/issues)
-- QQ 群：531237584
+遇到问题，见[常见问题](/faq/)。

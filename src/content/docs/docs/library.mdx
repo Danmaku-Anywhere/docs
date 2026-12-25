@@ -1,0 +1,205 @@
+---
+title: 弹幕库
+description: 查看、装填和管理已下载或导入的弹幕，了解如何备份和迁移弹幕。
+sources:
+  - packages/danmaku-anywhere/src/popup/pages/mount/**
+  - packages/danmaku-anywhere/src/popup/pages/import/**
+  - packages/danmaku-anywhere/src/popup/hooks/useExport*.ts
+  - packages/danmaku-anywhere/src/content/controller/ui/floatingPanel/pages/mount/**
+  - packages/danmaku-anywhere/src/content/controller/danmaku/frame/usePreloadNextEpisode.ts
+  - packages/danmaku-anywhere/src/common/components/DanmakuSelector/**
+  - packages/danmaku-anywhere/src/common/components/ImportPageCore/**
+  - packages/danmaku-anywhere/src/common/options/localMatchingRule/**
+  - packages/danmaku-anywhere/src/background/services/persistence/BookmarkService.ts
+  - packages/danmaku-anywhere/src/background/services/matching/strategies/LocalMatchingStrategy.ts
+  - packages/danmaku-model/src/schema/genericXml.ts
+  - packages/danmaku-model/src/utils/commentsToXml.ts
+---
+
+import { Steps } from "@astrojs/starlight/components"
+import Ui from "../../../components/Ui.astro"
+import Shot from "../../../components/Shot.astro"
+
+下载和导入的弹幕都保存在弹幕库中，仅存储在当前设备上。在扩展弹窗或悬浮面板中切换到 <Ui k="tabs.mount" /> 即可查看。
+
+## 查看与装填
+
+番剧按标题排序。展开后可以查看剧集，剧集标题后的数字是弹幕条数。导入的文件放在列表顶部的 <Ui k="danmaku.local" /> 下。
+
+<Shot name="library-expanded" alt="弹幕库中有 5 部番剧，每部都标有弹幕源和集数。第一部《灯笼街夜话》已展开，列出 5 集及各集的弹幕条数" small />
+
+点击剧集，即可将弹幕装填到当前页面的视频上。在扩展弹窗中操作时，需要先[为当前网站启用扩展](/docs/mount-profile/#为网站启用)。
+
+点击悬浮面板顶部的 <Ui k="danmaku.unmount" />，可以卸载视频上的弹幕。手动装填的弹幕也可以在扩展弹窗的弹幕库顶部卸载。
+
+右键点击剧集，可以选择 <Ui k="danmaku.viewDanmaku" />、<Ui k="danmaku.refresh" />、导出或 <Ui k="common.delete" />。也可以点击行末的菜单按钮，或在触摸屏上长按剧集。本地弹幕没有刷新选项。
+
+## 查找弹幕
+
+点击放大镜按钮，输入番剧标题或剧集名称，支持拼音搜索。在电脑上也可以直接输入。
+
+点击漏斗按钮，按弹幕源类型筛选。没有匹配项时，点击 <Ui k="mountPage.clearFilter" /> 即可恢复显示。
+
+## 同时装填多个弹幕
+
+<Steps>
+
+1. 点击 <Ui k="common.multiselect" />。
+
+2. 勾选要装填的剧集。
+
+3. 点击底部操作栏中的 <Ui k="danmaku.mountShort" />。
+
+</Steps>
+
+所选弹幕会从同一起点开始，叠加在同一条时间轴上，不会按剧集顺序依次播放。可以用这种方式合并多个弹幕源中同一集的弹幕。
+
+使用 AI 或 XPath 模式时，从弹幕库装填弹幕会关闭 <Ui k="integration.autoMode" />，换集时不再自动匹配。重新开启这个开关或刷新页面即可恢复。
+
+调整时间偏移的方法见[播放与时间轴](/docs/player/)，处理重复弹幕的方法见[弹幕设置](/docs/styles/)。
+
+## 关注番剧
+
+已关注的番剧带有心形标记，集数显示为已下载集数／总集数。尚未下载的剧集显示为灰色。点击后会下载弹幕，下载完成后再次点击即可装填。
+
+在对应季的页面点击 <Ui k="bookmark.add" />，或在弹幕库中右键点击番剧，选择 <Ui k="bookmark.add" /> 或 <Ui k="bookmark.unfollow" />。
+
+展开已关注的番剧时，如果距上次更新已超过 24 小时，扩展会更新剧集列表。也可以右键点击番剧，选择 <Ui k="bookmark.refreshEpisodes" />。有新剧集时，扩展不会发送通知。
+
+### 预加载下一集
+
+观看已关注的番剧时，每集播放到一半，扩展就会提前下载下一集的弹幕，暂不装填。手动、AI 和 XPath 模式都支持预加载。
+
+只有在当前装填的弹幕来自弹幕源且仅对应一集时，扩展才会预加载。本地弹幕不会触发预加载。
+
+如果不想逐部手动关注，可以在[设置](/docs/settings/)的 <Ui k="optionsPage.pages.advanced" /> 中开启 <Ui k="optionsPage.autoBookmark" />。此选项默认关闭。
+
+## 导入本地弹幕
+
+可以通过以下方式导入弹幕：
+
+- **文件或 ZIP 压缩包**。点击弹幕库中的三点菜单，选择 <Ui k="importPage.import" />。
+- **文件夹**。在三点菜单中选择 <Ui k="importPage.importFolder" />。
+- **拖放**。将文件或文件夹拖到弹幕库中。
+- **链接**。选择 <Ui k="importPage.importFromUrl" />，粘贴以 `.json`、`.xml` 或 `.zip` 结尾的 HTTP 或 HTTPS 文件直链。
+
+在电脑上，从浏览器工具栏打开的扩展弹窗中没有 <Ui k="importPage.importFolder" /> 选项。点击 <Ui k="importPage.import" /> 后，会打开一个独立窗口。你可以在其中点击 <Ui k="importPage.pickFiles" /> 或 <Ui k="importPage.pickFolder" />。
+
+核对文件列表后，点击 <Ui k="importPage.confirm" />。
+
+<Shot name="import" alt="导入弹幕对话框列出 3 个待导入的 XML 文件，底部有取消和确认导入按钮" small />
+
+导入的文件保存在 <Ui k="danmaku.local" /> 下，以文件名作为剧集名称，并保留原有文件夹结构。
+
+支持 `.xml`、`.json` 文件和包含这两种文件的 `.zip` 压缩包。`.ass` 和 `.srt` 是字幕文件，无法导入。如果字幕由 `.xml` 文件转换而来，请导入原始 `.xml` 文件。
+
+只要有一个文件存在语法错误，整批导入就会停止。出现 <Ui k="importPage.parseError" /> 时，移除出错的文件后重新导入。
+
+路径和内容都相同的文件会自动跳过。路径相同但内容不同的文件会另存一份。要替换原文件，请先删除旧文件。
+
+### 自动匹配本地弹幕
+
+在[自动化](/docs/integration-policy/)中启用 <Ui k="integration.mode.ai.label" /> 或 <Ui k="integration.mode.xpath.label" /> 模式后，扩展可以自动匹配并装填本地弹幕。<Ui k="optionsPage.matchLocalDanmaku" /> 默认开启。
+
+对于单个文件，如果去掉扩展名后的文件名与播放页标题完全一致，就能直接匹配。
+
+要匹配一整季的弹幕，可以为文件夹设置命名规则。
+
+<Steps>
+
+1. 导入存放这一季弹幕的文件夹。
+
+2. 在弹幕库中右键点击该文件夹，选择 <Ui k="namingRule.create" />。
+
+3. 在 <Ui k="namingRule.title" /> 中填写番剧标题。填写的标题必须与扩展从播放页识别出的番剧标题完全一致。
+
+4. 填写 <Ui k="namingRule.template" />，核对匹配到的文件数量，点击 <Ui k="common.save" />。
+
+</Steps>
+
+模板必须匹配完整的文件名，包括扩展名。用 `{episode}` 表示集数，用 `{episode:02d}` 表示在左侧补零至两位的集数。
+
+如果文件名中的集数补了零，例如 `05`，请务必使用 `{episode:02d}`。使用 `{episode}` 时，对话框仍会把这些文件计入匹配数量，但播放时无法匹配。
+
+| 文件名 | 文件名模板 |
+| --- | --- |
+| `示例番剧 05.xml` | `示例番剧 {episode:02d}.xml` |
+| `第5话.xml` | `第{episode}话.xml` |
+
+如果文件名只有集数不同，扩展会自动填写模板。
+
+## 导出弹幕
+
+右键点击剧集或番剧，选择导出方式。也可以点击 <Ui k="common.multiselect" />，勾选剧集后从底部操作栏导出。一次导出多集时，会保存为一个 ZIP 压缩包。
+
+| | <Ui k="danmaku.exportXml" /> | <Ui k="danmaku.exportBackup" /> |
+| --- | --- | --- |
+| 用途 | 在支持 XML 的播放器中使用 | 迁移到其他设备或自行留存 |
+| 弹幕时间 | 精确到秒 | 完整保留 |
+| 番剧信息 | 不包含，重新导入后归入本地弹幕 | 包含，重新导入后恢复到原番剧 |
+| 其他播放器 | 可用 | 不可用 |
+
+### 迁移到其他设备
+
+<Steps>
+
+1. 在原设备的弹幕库中点击 <Ui k="common.multiselect" />。
+
+2. 勾选左上角的复选框，选中全部剧集。
+
+3. 打开底部操作栏的导出菜单，选择 <Ui k="danmaku.exportBackup" />。
+
+4. 在另一台设备的弹幕库中导入上一步生成的 ZIP 压缩包。
+
+</Steps>
+
+备份会保留本地弹幕的文件夹结构，但不包含文件夹的命名规则。命名规则保存在设置备份中。
+
+两个默认弹幕源的番剧导入后可以照常刷新。对于来自其他弹幕源的番剧，需要先通过浏览器同步或恢复设置备份，将弹幕源设置迁移到另一台设备。否则番剧会标为 <Ui k="anime.sourceRemoved" />，弹幕仍可装填，但无法刷新。
+
+设置备份不包含弹幕。见[设置与备份](/docs/settings/)。
+
+## 删除弹幕
+
+:::caution
+删除后无法撤销。请先导出备份。如果启用了筛选，请先清除筛选，再核对勾选的项目。勾选番剧后，删除范围包括筛选时隐藏的剧集。
+:::
+
+| 删除对象 | 删除范围 |
+| --- | --- |
+| 一集 | 仅该集的弹幕 |
+| 番剧（右键删除，或多选时勾选番剧） | 全部剧集、关注记录和标题映射 |
+| <Ui k="danmaku.local" />（右键点击列表顶部的这一项） | 所有文件夹及其中的弹幕，以及其他所有导入的弹幕 |
+| 一个本地文件夹（多选时勾选该文件夹） | 仅该文件夹及其中的弹幕 |
+
+多选时，勾选一部番剧的全部剧集也会自动勾选番剧本身。此时删除会一并取消关注。要保留关注记录，请右键点击剧集逐一删除。
+
+自动清理旧弹幕和清空弹幕库的方法见[设置与备份](/docs/settings/)。
+
+## 文件格式参考
+
+**XML**
+
+每条弹幕用 `<d p="时间,模式,字号,颜色">内容</d>` 表示。
+
+```xml
+<i>
+  <d p="12.5,1,25,16777215">第一条弹幕</d>
+  <d p="15.2,5,25,16711680">第二条弹幕</d>
+</i>
+```
+
+**JSON**
+
+`p` 中的字段依次为时间、模式和颜色，不含字号。`m` 为弹幕文字。
+
+```json
+[
+  { "p": "12.5,1,16777215", "m": "第一条弹幕" },
+  { "p": "15.2,5,16711680", "m": "第二条弹幕" }
+]
+```
+
+两种格式中的时间都以秒为单位。模式 `1` 表示滚动，`4` 表示底部，`5` 表示顶部，`6` 表示逆向滚动。颜色使用十进制 RGB 值，例如 `16777215` 表示白色。
+
+通过 <Ui k="danmaku.exportBackup" /> 生成的文件也可以直接导入。

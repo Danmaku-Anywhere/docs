@@ -1,24 +1,20 @@
-export const Fab = () => {
+interface FabProps {
+  mounted?: boolean
+}
+
+const IDLE = 'bg-[#E86A8E] text-white dark:bg-[#F48FB1] dark:text-[#2A0F1A]'
+const MOUNTED = 'bg-[#2FAE78] text-black/87 dark:bg-[#6DD7A6]'
+
+export const Fab = ({ mounted = false }: FabProps) => {
   return (
-    <button
-      type="button"
-      className="mx-[4px] inline-flex size-[40px] items-center transform-[translateY(5px)] justify-center rounded-full border-none bg-[#1e88e5] text-[#ffffff] shadow-md transition-colors hover:bg-[#2196f3] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#64b5f6]/50 active:bg-[#1976d2] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#90caf9] dark:text-[#212121] dark:hover:bg-[#64b5f6] dark:active:bg-[#bbdefb]"
+    <span
+      role="img"
+      aria-label={mounted ? '绿色悬浮按钮' : '悬浮按钮'}
+      className={`not-content mx-1 inline-flex size-10 items-center justify-center rounded-full align-middle shadow-md ${mounted ? MOUNTED : IDLE}`}
     >
-      <svg
-        className="pointer-events-none select-none size-[24px]"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path
-          d="M12 5v14M5 12h14"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+      <svg className="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
       </svg>
-    </button>
+    </span>
   )
 }

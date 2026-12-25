@@ -1,0 +1,16 @@
+<div class="panels not-content"><slot /></div>
+
+<style>
+  .panels {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  @media (min-width: 50rem) {
+    .panels {
+      grid-template-columns: 1fr 1fr;
+      margin-top: 6rem;
+    }
+  }
+</style>

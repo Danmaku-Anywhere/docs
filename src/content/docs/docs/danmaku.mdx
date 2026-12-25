@@ -1,78 +1,115 @@
 ---
-title: 弹幕来源
-description: 弹幕来源
+title: 弹幕源
+description: 导入、启用和更新弹幕源，调整搜索和自动匹配的优先顺序。
+sources:
+  - packages/danmaku-anywhere/src/popup/pages/providers/pages/ProvidersPage.tsx
+  - packages/danmaku-anywhere/src/popup/pages/providers/catalog.ts
+  - packages/danmaku-anywhere/src/popup/pages/providers/components/*.tsx
+  - packages/danmaku-anywhere/src/popup/pages/providers/components/forms/**
+  - packages/danmaku-anywhere/src/common/options/providerConfig/**
+  - packages/danmaku-anywhere/src/background/alarm/AlarmManager.ts
+  - packages/danmaku-anywhere/src/background/services/providers/ProviderService.ts
+  - packages/danmaku-anywhere/src/background/services/providers/SourceCapabilityService.ts
 ---
 
-弹幕来源分为**第三方来源**和**本地弹幕**。
+import { Steps } from "@astrojs/starlight/components"
+import Ui from "../../../components/Ui.astro"
+import FixedTable from "../../../components/FixedTable.astro"
+import Shot from "../../../components/Shot.astro"
 
-任何来源的弹幕都保存在扩展的数据库中，可以在扩展弹窗的弹幕列表中导出或删除。
+弹幕源提供番剧搜索、剧集列表和弹幕。在扩展弹窗中切换到 <Ui k="tabs.providers" /> 即可管理。
 
-## 第三方来源
+安装扩展后，默认启用两个弹幕源，其中一个是弹弹play。可以从目录导入更多弹幕源。
 
-第三方来源来自一个可扩展的**弹幕源目录**，每个来源由一份声明式的清单描述如何搜索、获取剧集和获取弹幕，不再是固定的几个来源。
+## 导入弹幕源
 
-在**扩展弹窗-弹幕源**页面中可以看到：
+<Steps>
 
-- **已安装**：当前已经启用或添加的来源，可以逐个开关，也可以修改每个来源的配置
-- **弹幕源目录**：目录中还没有安装的来源，点击**导入**即可添加
-- **有可用更新**：已安装的来源发布了新版本时会出现在这里，点击**更新**或**全部更新**手动更新
-- **可选登录**：这里列出已启用且检测到未登录的来源，点击**登录**即可打开对应网站
+1. 打开扩展弹窗，切换到 <Ui k="tabs.providers" />。
 
-安装扩展后默认启用**弹弹play**、**腾讯视频**两个来源，目录里还有更多来源可以按需导入。
+2. 在 <Ui k="providers.catalog.title" /> 中找到需要的弹幕源。可以用页面顶部的输入框筛选。
 
-扩展每 12 小时自动检查一次弹幕源目录，安装或更新扩展时也会检查，也可以在**弹幕源目录**中点击刷新按钮手动检查。
+3. 点击 <Ui k="providers.catalog.import" />。大多数弹幕源导入后就能使用。如果弹幕源需要配置，扩展会先打开设置表单。
 
-搜索结果只包含平台归类为影视的视频，不包含其他如用户上传的视频。
+</Steps>
 
-:::caution[关于搜索]
-扩展直接从你的浏览器向腾讯视频发送请求，不携带浏览器的 Cookie。即使你已登录腾讯视频，搜索结果和获取到的弹幕也与未登录时相同。所在地区、代理和 VPN 都可能影响结果。
+<Shot name="sources" alt="已安装的弹幕源列表中，弹弹play 展开后显示内置实例和兼容服务器，另外两个弹幕源右侧有开关。下方目录中有导入按钮" caption="图中的弹幕源名称仅为示例。" small />
 
-请避免批量获取弹幕，以免网站对你的 IP 限流。
-:::
+扩展从你的浏览器直接访问弹幕源的网站。内置的弹弹play 除外，相关请求由本项目的服务器转发。网络连接、所在地区和代理设置都可能影响结果。
 
-### 自定义清单
+请避免在短时间内大量下载弹幕。弹幕源可能会限制你的 IP 地址。
 
-除了目录里的来源，也可以自己编写一份清单接入新的网站，在**弹幕源**页面点击**添加**，选择**从清单创建自定义弹幕源**。写法详见[弹幕清单](/docs/danmaku-manifest)。
+如果扩展没有检测到你已登录某个网站，对应的弹幕源可能会出现在 <Ui k="providers.attention.optionalTitle" /> 下。这只是提示，不登录也可以启用和使用该弹幕源。
 
-### VOD（MacCMS）
+## 启用、停用和排序
 
-在**弹幕源目录**中找到 **MacCMS**，点击**导入**，然后填写以下两项：
+点击弹幕源右侧的开关即可启用或停用。停用后，该弹幕源不会出现在搜索页，也不会用于自动匹配。
 
-- **站点地址**：MacCMS 网站的地址，用于搜索番剧和获取剧集列表
-- **弹幕 API 地址**：根据视频播放地址返回弹幕的接口地址
+点击 <Ui k="providers.installed.reorder" />，拖动弹幕源调整顺序，然后点击 <Ui k="providers.installed.reorderDone" />。排列顺序会影响以下功能：
 
-扩展不提供默认地址，能否获取弹幕取决于你填写的这两个地址。
+- **搜索**。默认选中第一个已启用且支持搜索的弹幕源。
+- **自动匹配**。查找新番剧时，只搜索第一个已启用且支持搜索的弹幕源。没有结果时，不会继续搜索下一个。如果同一部番剧在多个弹幕源中都有已保存的标题映射，扩展会优先使用排在最前面的弹幕源。
 
-### 地址解析
+建议将收录最全的弹幕源放在首位。见[自动化](/docs/integration-policy/)。
 
-扩展可以解析视频地址，从而获取该视频的弹幕。
+## 更新弹幕源
 
-支持的视频地址格式：
+扩展每隔 12 小时检查一次目录。也可以点击目录标题旁的刷新按钮，手动检查更新。
 
-- 腾讯视频：`https://v.qq.com/x/cover/abc123/def456.html`
+已安装的弹幕源有新版本时，会列在 <Ui k="providers.updates.title" /> 下。点击 <Ui k="providers.updates.update" /> 或 <Ui k="providers.updates.updateAll" /> 即可更新。更新不影响已下载的弹幕。
 
-受到与以上搜索相同的限制，只支持影视类视频。
+如果出现 <Ui k="providers.incompatible.title" />，请更新扩展。
 
-## 本地弹幕
+## 添加弹弹play 兼容服务器
 
-在扩展弹窗或悬浮面板的导入页面中，可以导入 `.xml` 和 `.json` 格式的弹幕文件。
+可以添加自建或第三方服务器。服务器需要提供与弹弹play 兼容的 API。
 
-不支持 `.ass` 和 `.srt` 等“字幕”文件。这类文件一般通过 `.xml` 转换而来，导入时请使用原始文件。
+<Steps>
 
-扩展可以识别一些常见的格式，发现导入失败的情况请提交BUG。
+1. 点击 <Ui k="common.add" />，选择 <Ui k="providers.add.dandanplay" />。
 
-:::note
-导入时只保存部分弹幕数据，虽然导入的弹幕可以再次导出，但是会丢失数据。
-:::
+   <Shot name="source-add" alt="添加菜单中有弹弹play 兼容服务器和从清单创建自定义弹幕源两个选项" small />
 
-## 导出
+2. 按下表填写服务器信息。
 
-### 备份
+3. 点击 <Ui k="common.save" />。
 
-弹幕库不享受浏览器的同步功能，弹幕数据只保存在当前设备上。
+</Steps>
 
-需要在设备间传递弹幕时可以使用备份功能导出弹幕。导出的文件为**弹幕任何地方**的专用格式，其他播放器无法使用。
+<FixedTable first="6.5rem">
 
-### `xml`格式
+| 设置项 | 填写方法 |
+| --- | --- |
+| **名称** | 填写要显示的服务器名称。 |
+| **基础地址** | 填写服务器根地址，例如 `https://danmaku.example.com`。也可以使用局域网地址，例如 `http://192.168.1.10:9321`。 |
+| **应用 ID**、**应用密钥** | 仅用于弹弹play 官方 API。使用官方 API 时，基础地址留空，并填写这两项。 |
+| **鉴权** | 如果服务器需要令牌，勾选 **启用鉴权请求头**，再添加请求头。请求头名称不能是 `Authorization` 或 `Cookie`。如果填写了应用 ID 和应用密钥，扩展就不会使用这里的请求头。 |
+| **简繁转换** | 将弹幕转换为简体中文或繁体中文。 |
 
-弹幕库可以导出为`xml`格式，可以被其他播放器使用。
+</FixedTable>
+
+可以添加多个服务器。每个服务器都能单独启用、停用和排序。内置实例的服务器设置无法修改。
+
+## 配置需要站点地址的弹幕源
+
+目录中有一个弹幕源可以接入使用通用建站程序的视频网站。扩展不提供默认地址，导入时需要填写以下设置：
+
+- **站点地址**。填写网站根地址，例如 `https://vod.example.com`。扩展通过这个地址搜索番剧并获取剧集列表。
+- **弹幕 API 地址**。填写能根据视频播放地址返回弹幕的接口地址，例如 `https://dm.example.com`。
+- **去除弹幕颜色**。默认开启，所有弹幕都显示为白色。关闭后保留原有颜色。
+
+这个弹幕源只能安装一个。
+
+## 删除弹幕源
+
+暂时不用某个弹幕源时，关闭它的开关即可。
+
+删除弹幕源后，来自该弹幕源的番剧都会取消关注，并标为 <Ui k="anime.sourceRemoved" />。已下载的弹幕仍可装填和导出，但无法刷新。
+
+重新添加两个默认弹幕源后，原有番剧可以继续刷新，但需要重新关注。重新添加其他弹幕源后，原有番剧仍会标为 <Ui k="anime.sourceRemoved" />，需要重新搜索番剧并下载弹幕。
+
+要恢复内置的弹弹play，打开弹弹play 的菜单，选择 <Ui k="providers.installed.addDefaultInstance" />。如果已删除所有弹弹play 实例，可以从目录重新添加。
+
+## 自定义弹幕源
+
+如果目录中没有需要的弹幕源，且你了解该网站的 API，可以编写清单来[自定义弹幕源](/docs/danmaku-manifest/)。

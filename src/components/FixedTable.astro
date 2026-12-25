@@ -1,0 +1,28 @@
+---
+interface Props {
+  /** CSS width of the first column. */
+  first: string
+}
+
+const { first } = Astro.props
+---
+
+<div class="fixed-table" style={{ '--first': first }}>
+  <slot />
+</div>
+
+<style>
+  .fixed-table :global(table) {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .fixed-table :global(th:first-child) {
+    width: var(--first);
+  }
+
+  .fixed-table :global(code) {
+    overflow-wrap: anywhere;
+  }
+</style>

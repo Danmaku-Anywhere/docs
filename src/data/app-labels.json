@@ -1,0 +1,1001 @@
+{
+  "aboutPage": {
+    "clientId": "客户端ID",
+    "clientIdDescription": "此安装的ID。在报告问题时请包含此ID。",
+    "docs": "文档",
+    "docsDescription": "学习如何使用所有功能",
+    "feedback": "反馈",
+    "feedbackDescription": "提供反馈和建议",
+    "githubRepository": "GitHub仓库",
+    "githubRepositoryDescription": "源代码",
+    "imageIllustrator": "图片绘制",
+    "qqGroup": "QQ群",
+    "reportBug": "报告Bug",
+    "reportIssueDescription": "如果GitHub Issues无法使用，请使用此表单",
+    "resources": "资源",
+    "technicalInfo": "技术信息",
+    "version": "版本"
+  },
+  "ai": {
+    "addProvider": "添加AI源",
+    "apiKey": "API密钥",
+    "baseUrl": "基础地址",
+    "baseUrlHelper": "例如：https://api.openai.com/v1",
+    "builtInHint": "由弹幕任何地方提供，无需设置。",
+    "builtInName": "弹幕任何地方AI",
+    "configure": "配置AI",
+    "delete": {
+      "message": "确定要删除“{{name}}”吗？",
+      "title": "确认删除"
+    },
+    "editProvider": "编辑AI源",
+    "headers": "请求头",
+    "model": "模型",
+    "modelHelper": "例如：gpt-5-nano",
+    "providerOptions": "AI源选项",
+    "providers": "AI源",
+    "providerType": {
+      "builtIn": "内置",
+      "openAICompatible": "OpenAI 兼容"
+    },
+    "providerTypeName": "类型",
+    "queryParams": "查询参数",
+    "settings": "AI设置",
+    "testConnection": "测试连接",
+    "testConnectionFailed": "测试连接失败：{{message}}",
+    "testConnectionInvalid": "测试连接无效：{{message}}",
+    "testConnectionSuccess": "测试连接成功"
+  },
+  "anime": {
+    "episodeTitle": "集标题",
+    "matchingStrategy": {
+      "local": "本地匹配",
+      "mapping": "映射匹配",
+      "search": "搜索匹配"
+    },
+    "numericEpisode": "第{{episode}}集",
+    "numericSeason": "第{{season}}季",
+    "refreshMetadata": "刷新元数据",
+    "sourceRemoved": "弹幕源已删除",
+    "sourceRemovedTooltip": "该弹幕源已被删除。",
+    "sourceUnavailableTooltip": "该弹幕源暂时无法使用。",
+    "title": "标题"
+  },
+  "bookmark": {
+    "add": "关注",
+    "refreshEpisodes": "刷新剧集",
+    "remove": "已关注",
+    "tooltip": "关注此番剧后即可在弹幕库中查看全部剧集，包括尚未下载的。",
+    "unfollow": "取消关注"
+  },
+  "common": {
+    "acknowledge": "知道了",
+    "add": "添加",
+    "advanced": "高级",
+    "apply": "应用",
+    "autoSave": "自动保存",
+    "back": "返回",
+    "cancel": "取消",
+    "close": "关闭",
+    "confirm": "确认",
+    "confirmDeleteMessage": "确定要删除“{{name}}”吗？",
+    "confirmDeleteTitle": "确认删除",
+    "copiedToClipboard": "已复制到剪贴板",
+    "copy": "复制",
+    "created": "已创建",
+    "danmakuAnywhere": "弹幕任何地方",
+    "delete": "删除",
+    "deleted": "已删除",
+    "docs": "文档",
+    "duration": {
+      "dayUnit_other": "天"
+    },
+    "enable": "启用",
+    "enableEverywhereTooltip": "在所有网站上启用或禁用弹幕任何地方",
+    "export": "导出",
+    "failed": "失败",
+    "filter": "过滤",
+    "import": "导入",
+    "itsEmpty": "这里什么都没有…",
+    "key": "键",
+    "moreActions": "更多操作",
+    "multiselect": "多选",
+    "name": "名称",
+    "next": "下一步",
+    "openInNew": "在新窗口或标签页中打开",
+    "openInNewTab": "在新标签页中打开",
+    "openInNewWindow": "在新窗口中打开",
+    "pip": "画中画",
+    "refresh": "刷新",
+    "regexShort": "正则",
+    "reset": "重置",
+    "restore": "恢复",
+    "retry": "重试",
+    "save": "保存",
+    "saved": "已保存",
+    "saving": "正在保存…",
+    "search": "搜索",
+    "success": "成功",
+    "textShort": "文本",
+    "time": "时间",
+    "updated": "已更新",
+    "value": "值",
+    "valueJson": "JSON值",
+    "viewDocs": "查看文档"
+  },
+  "configPage": {
+    "copyShareCode": "复制分享码",
+    "editor": {
+      "addPattern": "添加模式",
+      "advanced": "高级",
+      "automation": {
+        "title": "选择自动化方式",
+        "xPathAlert": "保存后，你需要前往对应网站完成设置。"
+      },
+      "description": "说明",
+      "helper": {
+        "mediaQuery": "用来选择视频元素的 CSS 选择器，一般为“video”",
+        "urlPattern": "用来匹配视频页面，一般为视频网站的网址。格式：https://example.com/*。"
+      },
+      "integrationMode": {
+        "setupIncomplete": "配置未完成"
+      },
+      "mediaQuery": "视频元素",
+      "name": "名称",
+      "pattern": "模式",
+      "patternRequired": "至少需要一个网址模式",
+      "step": {
+        "ai": "编辑AI",
+        "automation": "自动化",
+        "basicInfo": "基本信息"
+      },
+      "title": {
+        "create": "添加配置",
+        "edit": "编辑：{{name}}"
+      },
+      "tooPermissive": "匹配模式过于宽松，AI功能将被禁用",
+      "urlPatterns": "URL 模式"
+    },
+    "goCreate": "添加配置",
+    "import": {
+      "error": "导入失败：{{message}}",
+      "fileUpload": "上传文件",
+      "hasIntegration": "含自动化",
+      "invalidCode": "分享码无效",
+      "name": "导入配置",
+      "presets": "预设",
+      "success": "导入成功"
+    },
+    "importShareCode": "导入分享码",
+    "importShareCodePlaceholder": "粘贴分享码",
+    "name": "装填配置",
+    "noConfigs": "还没有装填配置。在视频网站上启用弹幕任何地方后，它会出现在这里。"
+  },
+  "configs": {
+    "alert": {
+      "created": "配置已创建",
+      "deleted": "配置已删除",
+      "deleteError": "删除配置失败：{{message}}",
+      "updated": "配置已更新"
+    }
+  },
+  "danmaku": {
+    "alert": {
+      "deleted": "弹幕已删除",
+      "deleteError": "弹幕删除失败：{{message}}",
+      "exported": "导出成功",
+      "exportError": "导出失败：{{message}}",
+      "fetchError": "获取弹幕失败：{{message}}",
+      "hidden": "弹幕已隐藏",
+      "hiddenWithHotkey": "弹幕已隐藏（按 {{hotkey}} 显示）",
+      "mounted_other": "已装填 {{name}}：{{count}} 条弹幕",
+      "mountedMultiple_other": "已装填 {{count}} 个选中的弹幕",
+      "mountError": "装填弹幕失败：{{message}}",
+      "refetchKeptStored_other": "获取到 {{fetched}} 条弹幕，少于已保存的 {{stored}} 条，已保留原有弹幕。",
+      "refreshed_other": "已刷新 {{name}}：{{count}} 条弹幕",
+      "refreshingDanmaku": "正在刷新弹幕",
+      "shown": "弹幕已显示",
+      "unmounted": "弹幕已卸载",
+      "xmlExported": "导出XML成功",
+      "xmlExportError": "导出XML失败：{{message}}"
+    },
+    "commentContent": "弹幕内容",
+    "commentCounted_other": "{{count}}条弹幕",
+    "disable": "隐藏弹幕",
+    "disposition": {
+      "blocked": "已屏蔽",
+      "collapsed_other": "已折叠：{{label}} ×{{count}}",
+      "collapseHead_other": "显示为 {{label}} ×{{count}}",
+      "duplicate": "重复",
+      "whitelist": "白名单"
+    },
+    "enable": "显示弹幕",
+    "exportBackup": "导出备份",
+    "exportXml": "导出XML",
+    "local": "本地弹幕",
+    "mountShort": "装填",
+    "noComments": "弹幕列表为空",
+    "refresh": "刷新弹幕",
+    "type": {
+      "bilibili": "B站",
+      "danDanPlay": "弹弹play",
+      "macCms": "VOD",
+      "tencent": "腾讯"
+    },
+    "unmount": "卸载弹幕",
+    "viewDanmaku": "查看弹幕"
+  },
+  "danmakuFilter": {
+    "autoCollapse": "自动折叠",
+    "autoCollapseHint": "自动折叠连续出现的相同弹幕。",
+    "blockTab": "屏蔽",
+    "collapseTab": "折叠",
+    "dedupeModeSubtitle": "去除时间窗口内重复的弹幕。",
+    "dedupeModeTitle": "去重",
+    "description": "屏蔽符合规则的弹幕。",
+    "enterFilterPatternPlaceholder": "文本或 /正则/",
+    "enterTestText": "输入测试文本",
+    "labelPlaceholder": "标签",
+    "liveCount": "显示连击计数",
+    "liveCountHint": "重复弹幕到达时累加计数器。关闭则直接显示相似弹幕的总数。",
+    "maxDedupe": "最多相同数",
+    "maxDedupeHint": "重复次数小于等于此值的弹幕才会被去重。",
+    "minCount": "最小折叠数",
+    "minCountHint": "至少有这么多相同弹幕时才触发折叠。适用于自动折叠和规则折叠。",
+    "noActiveFilters": "没有生效的屏蔽词",
+    "noPatterns": "没有规则",
+    "noWhiteList": "没有白名单规则",
+    "patternModeSubtitle": "将多条弹幕折叠成一条弹幕。",
+    "patternModeTitle": "折叠",
+    "patternsHeader": "规则",
+    "pulse": "脉冲动画",
+    "pulseHint": "计数器增加时显示一个跳动动画。",
+    "resetPatternsButton": "恢复默认",
+    "resetPatternsDescription": "自定义的规则会被移除。",
+    "resetPatternsTitle": "恢复默认规则？",
+    "testFilterPatterns": "测试屏蔽词",
+    "testResultExclude": "这段文本将被过滤",
+    "testResultInclude": "这段文本不会被过滤",
+    "timeWindow": "时间窗口",
+    "validation": {
+      "duplicate": "重复的屏蔽词",
+      "duplicateLabel": "标签已存在",
+      "invalidRegex": "无效的正则：{{message}}",
+      "labelEmpty": "标签不能为空",
+      "patternEmpty": "屏蔽词不能为空"
+    },
+    "whiteListHeader": "白名单",
+    "whiteListHint": "白名单中的规则不会被折叠或去重。"
+  },
+  "danmakuPage": {
+    "confirmDeleteMessage": "确定要删除选中的弹幕吗？"
+  },
+  "debugPage": {
+    "segmentation": {
+      "active": "运行中",
+      "controls": "控制",
+      "debugOverlay": "调试叠加层",
+      "fps": "帧率",
+      "idle": "空闲",
+      "model": "模型",
+      "running": "运行状态",
+      "status": "状态"
+    }
+  },
+  "densityPlot": {
+    "chipAria": "弹幕时间偏移 {{offset}}",
+    "chipFine": "精细调整",
+    "chipFineHint": "按住 {{key}} 精细调整",
+    "chipHint": "左右拖动对齐弹幕",
+    "chipHintTouch": "轻点对齐弹幕 · ⋮ 查看更多",
+    "chipMoveAria": "移动时间偏移控件",
+    "chipMoveTip": "拖动换位置",
+    "chipOptionsAria": "时间偏移选项",
+    "chipOptionsTip": "更多选项",
+    "chipSync": "对齐",
+    "chipSyncAria": "弹幕时间偏移",
+    "chipSyncTip": "左右拖动调整时间偏移 · 双击重置",
+    "menuHide": "隐藏此控件",
+    "menuHideDetail": "可在播放器设置中重新开启",
+    "menuOpenStrip": "打开对齐视图",
+    "menuReset": "重置偏移",
+    "menuResetPosition": "重置位置",
+    "playhead": "播放位置",
+    "segmentAria": "本段起始时间",
+    "segmentOff": "退出分段模式",
+    "segmentOn": "开启分段模式",
+    "segmentOnDetail": "适合一集拆成几段视频的网站，弹幕会接着上一段继续",
+    "segmentOverlap": "每段重叠",
+    "segmentOverlapDetail": "每段视频与上一段重复的秒数",
+    "segmentOverlapLess": "重叠减少 1 秒",
+    "segmentOverlapMore": "重叠增加 1 秒",
+    "segmentOverlapValue": "{{seconds}} 秒",
+    "segmentPrefix": "段",
+    "segmentTip": "分段模式 · 左右拖动，设置本段起点",
+    "stripAfter": "后面还有 {{time}} ›",
+    "stripBefore": "‹ 前面还有 {{time}}",
+    "stripDone": "完成",
+    "stripResetHint": "双击重置",
+    "stripTitle": "拖动曲线，对齐弹幕",
+    "stripWholeVideo": "全片",
+    "stripZoomIn": "放大",
+    "stripZoomOut": "缩小",
+    "stripZoomToggle": "在 20 秒和全片之间切换"
+  },
+  "error": {
+    "unknown": "出错啦！"
+  },
+  "floatingButton": {
+    "label": "打开弹幕任何地方"
+  },
+  "form": {
+    "precision": {
+      "alt": "Alt",
+      "drag": "拖拽 / 滚轮",
+      "shift": "Shift"
+    },
+    "required": "此项为必填项",
+    "resetToZero": "归零"
+  },
+  "importPage": {
+    "alreadyImported_other": "已跳过 {{count}} 个弹幕库中已有的文件",
+    "confirm": "确认导入",
+    "help": {
+      "dragNDrop1": "拖拽文件到此处",
+      "dragNDrop2": "或点击此处选择文件"
+    },
+    "import": "导入弹幕",
+    "importDescription": "导入本地弹幕时，文件名将用作剧集名称。支持 .json 和 .xml 文件。",
+    "importError_other": "{{count}}个文件导入失败",
+    "importFolder": "导入文件夹",
+    "importFromUrl": "从 URL 导入",
+    "importSuccess_other": "成功导入{{count}}个文件",
+    "parseError": "文件解析失败",
+    "pickFiles": "选择文件",
+    "pickFolder": "选择文件夹",
+    "skipped_other": "跳过{{count}}个文件",
+    "urlDialog": {
+      "errors": {
+        "fetchFailed": "请求 URL 失败",
+        "httpError": "服务器返回 {{status}}",
+        "invalidScheme": "仅支持 http 和 https URL",
+        "invalidUrl": "URL 格式不正确",
+        "sizeLimitExceeded": "文件大小超过 {{limit}} 限制",
+        "unsupportedFileType": "URL 必须指向 .json、.xml 或 .zip 文件"
+      },
+      "submit": "下载并导入",
+      "title": "从 URL 导入",
+      "urlHelperText": "指向 .json、.xml 或 .zip 文件的直链",
+      "urlLabel": "URL"
+    },
+    "willImport_other": "将导入{{count}}个文件"
+  },
+  "infoPanel": {
+    "comments_other": "弹幕",
+    "hide": "隐藏信息面板",
+    "occlusion": {
+      "error": "遮挡错误",
+      "loading": "遮挡加载中",
+      "on": "遮挡已开启"
+    },
+    "show": "显示信息面板",
+    "state": {
+      "disconnected": "已断开",
+      "error": "错误",
+      "idle": "未装填弹幕",
+      "loading": "匹配中",
+      "matched": "已匹配",
+      "mounted": "已装填",
+      "noMatch": "无匹配"
+    }
+  },
+  "integration": {
+    "ai": {
+      "cannotEditBuiltIn": "内置AI源不可编辑。要使用自定义提示词，请添加并切换至别的AI源",
+      "customPrompt": "自定义提示词",
+      "customPromptHelper": "自定义提示词将添加到系统提示词后面",
+      "customPromptPlaceholder": "添加自定义提示词",
+      "description": "AI使用页面中的内容来解析视频信息",
+      "systemPrompt": "系统提示词"
+    },
+    "alert": {
+      "aiDisabledTooPermissive": "AI已禁用：网址模式过于宽松",
+      "finding": "正在为 {{name}} 查找弹幕…",
+      "matchError": "匹配剧集失败：{{message}}",
+      "noEpisodeFound": "未找到匹配的剧集：{{title}}",
+      "noIntegration": "此网站的自动化尚未设置完成，请在“自动化”页面完成设置",
+      "openSearch": "打开搜索页面",
+      "sourceUnreachable": "无法连接到 {{source}}",
+      "sourceUnreachableUnnamed": "无法连接到弹幕源",
+      "usingAI": "正在使用AI解析"
+    },
+    "autoMode": "自动模式",
+    "createConfig": "设置自动化",
+    "editConfig": "编辑自动化",
+    "editor": {
+      "selectorRuleItem": {
+        "invalidXPath": "XPath无效或者没有找到匹配的节点",
+        "matched": "匹配成功",
+        "matchedButEmpty": "匹配成功，但内容为空"
+      }
+    },
+    "manualModeEnabled": "已启用手动模式，如需自动请切换至其他模式",
+    "mode": {
+      "ai": {
+        "description": "让AI自动解析视频信息并自动装填弹幕",
+        "label": "AI"
+      },
+      "manual": {
+        "description": "我会手动选择弹幕并装填",
+        "label": "手动"
+      },
+      "xpath": {
+        "description": "我会配置XPath规则来提取视频信息并自动装填弹幕",
+        "label": "XPath"
+      }
+    },
+    "steps": {
+      "aiRequest": "AI请求",
+      "aiRequestPass": "AI请求成功",
+      "checkMountConfigPermissive": "检查网址模式",
+      "checkMountConfigPermissiveFail": "网址模式过于宽松，请将其限定到视频页面",
+      "checkVideo": "检查视频",
+      "checkVideoFail": "未检测到视频",
+      "checkVideoPass": "检测到视频",
+      "configAvailable": "自动化已设置",
+      "configAvailableFail": "尚未设置自动化",
+      "configAvailablePass": "自动化已设置",
+      "enableAi": "启用AI",
+      "enableAiPass": "AI已启用",
+      "integrationEnabled": "启用自动模式",
+      "integrationEnabledFail": "未启用自动模式",
+      "integrationEnabledPass": "自动模式已启用",
+      "matchNodes": "匹配节点",
+      "matchNodesFail": "未匹配到节点",
+      "matchNodesPass": "匹配节点成功",
+      "mediaInfo": "视频信息",
+      "parseMediaInfo": "解析视频信息",
+      "parseMediaInfoPass": "视频信息解析成功"
+    }
+  },
+  "integrationPolicyPage": {
+    "editor": {
+      "addManual": "添加",
+      "addRegex": "添加",
+      "cancelSelection": "取消选择",
+      "episodeNumber": "集数（可选）",
+      "matchResult": "匹配结果",
+      "noNodesFound": "未匹配到节点",
+      "noPreviewAvailable": "解析视频信息失败",
+      "noRegexConfigured": "没有配置正则匹配，点击添加",
+      "pickElement": "选择元素",
+      "quick": "优先",
+      "regex": "正则表达式（可选）",
+      "regexRuleCount_other": "{{count}}个正则规则",
+      "seasonNumber": "季数（可选）",
+      "selectorRuleCount_other": "{{count}}个XPath规则",
+      "title": "编辑自动化配置",
+      "videoTitle": "视频标题",
+      "xpathSelectors": "XPath"
+    },
+    "name": "自动化配置"
+  },
+  "mountPage": {
+    "alert": {
+      "enable": "启用",
+      "enabledOnSite": "已在此网站启用，正在刷新页面…",
+      "extensionDisabled": "弹幕任何地方已在所有网站禁用",
+      "pageNotConnected": "正在等待页面连接。如果一直没有连接，请刷新页面。",
+      "pageUnsupported": "该类型页面无法装填弹幕",
+      "reload": "刷新",
+      "siteDisabled": "弹幕任何地方已在此网站禁用",
+      "siteNotEnabled": "尚未在此网站启用弹幕任何地方"
+    },
+    "clearFilter": "清除筛选",
+    "confirmDeleteMultiple_other": "确定要删除{{count}}个弹幕吗？",
+    "emptyMountHint": "搜索这部番剧，下载一集，然后点击它即可装填到当前视频。",
+    "episodeCount": {
+      "downloaded_other": "已下载 {{count}} 集",
+      "downloadedOfTotal_other": "已下载 {{fetched}}/{{count}} 集"
+    },
+    "goSearch": "前往搜索",
+    "importDanmaku": "导入弹幕（或拖拽至此）",
+    "libraryEmpty": "弹幕库里什么也没有…",
+    "noMatchesFor": "没有与“{{query}}”匹配的弹幕",
+    "noMatchesForSources": "所选弹幕源中没有弹幕",
+    "or": "或者",
+    "pageTitle": "弹幕库",
+    "selectedCount_other": "已选择{{count}}"
+  },
+  "namingRule": {
+    "create": "创建命名规则",
+    "deleteConfirm": "确定要删除此命名规则吗？",
+    "duplicateTitle": "已存在相同标题的命名规则",
+    "edit": "编辑命名规则",
+    "episodeLabel": "第 {{number}} 集",
+    "filesInFolder": "文件夹中的文件",
+    "folder": "文件夹",
+    "local": "本地",
+    "matchCount": "{{matched}} / {{total}} 已匹配",
+    "noRules": "没有定义命名规则",
+    "rootFolder": "（根目录）",
+    "ruleCreated": "命名规则已保存",
+    "ruleCreateFailed": "保存命名规则失败",
+    "ruleDeleted": "命名规则已删除",
+    "template": "文件名模板",
+    "templateHelp": "使用 {episode} 表示集数，{episode:02d} 表示补零",
+    "title": "标题"
+  },
+  "optionsPage": {
+    "account": {
+      "signInDescription": "将设置备份到云端，不包含弹幕。",
+      "signInToBackUp": "登录以备份设置"
+    },
+    "advanced": {
+      "behavior": "行为",
+      "diagnostics": "诊断",
+      "privacy": "隐私"
+    },
+    "auth": {
+      "confirmPassword": "确认密码",
+      "email": "电子邮箱",
+      "emailHelper": "邮箱仅用于找回密码",
+      "name": "昵称",
+      "nameHelper": "别的用户可以看到你的昵称",
+      "password": "密码",
+      "passwordHelper": "长度至少为6个字符",
+      "signIn": "登录",
+      "signOut": "退出登录",
+      "signUp": "注册",
+      "signUpSuccess": "注册成功"
+    },
+    "autoBookmark": "预加载下一集时自动关注番剧",
+    "autoBookmarkDesc": "一集看到一半时自动关注该番剧，以便预加载下一集的弹幕。",
+    "backup": {
+      "alert": {
+        "exportSuccess": "成功导出备份",
+        "importPartial": "部分设置未能恢复：{{stores}}",
+        "importSuccess": "成功导入备份"
+      },
+      "cloudBackup": "云备份",
+      "cloudBackupCreate": "创建云备份",
+      "cloudCreateError": "云备份失败：{{message}}",
+      "cloudCreateSuccess": "云备份已创建",
+      "cloudDescription": "手动将设置备份到云端，不包含弹幕。最多保留最近 3 个备份。",
+      "cloudDownloadError": "下载云备份失败：{{message}}",
+      "cloudKeepsLast": "保留最近 3 个",
+      "cloudListError": "加载云备份失败。",
+      "cloudRevisions": "历史版本",
+      "cloudSignInTitle": "登录以启用云备份",
+      "error": {
+        "invalidFormat": "此备份文件已损坏，或不是由弹幕任何地方创建的。",
+        "notJson": "此文件不是弹幕任何地方的备份文件。",
+        "unsupportedVersion": "当前版本的弹幕任何地方无法读取此备份格式。"
+      },
+      "export": "导出",
+      "exportRowDesc": "将设置保存为 JSON 文件",
+      "exportToFile": "保存到文件",
+      "goToSignIn": "前往登录",
+      "import": "导入",
+      "importError": "导入失败",
+      "importFromFile": "从文件恢复",
+      "importRowDesc": "从 JSON 文件恢复设置",
+      "latestRevision": "最新",
+      "localBackup": "本地备份",
+      "noCloudBackups": "暂无云备份。创建一个开始使用。",
+      "restoreConfirmDesc": "恢复此备份将覆盖你当前的设置。确定要继续吗？",
+      "restoreConfirmTitle": "恢复设置？",
+      "store": {
+        "extensionOptions": "通用设置",
+        "localMatchingRule": "命名规则"
+      }
+    },
+    "dataManagement": {
+      "dangerZone": "危险操作",
+      "wipeDanmakuData": "清空弹幕库",
+      "wipeData": {
+        "confirm1": "确定要清空所有弹幕、番剧和映射吗？此操作无法恢复。",
+        "confirm2": "此操作无法恢复，确定要继续吗？",
+        "description": "永久删除所有已存储的弹幕，此操作无法撤销。",
+        "includeCustomEpisodes": "同时清空本地弹幕"
+      }
+    },
+    "debugLogging": "调试日志",
+    "debugLoggingDesc": "在开发者控制台输出详细日志。",
+    "enableAnalytics": "向 Microsoft Clarity 发送使用数据",
+    "enableAnalyticsDesc": "记录你如何使用本扩展（包括在运行本扩展页内控件的网页上），并发送给 Microsoft Clarity。关闭此项即可停止发送。",
+    "enableFullscreenInteraction": "全屏时启用交互",
+    "enableFullscreenInteractionDesc": "在全屏时仍可使用弹幕控制。",
+    "help": {
+      "feedback": "提交意见或建议",
+      "reportBug": "报告Bug"
+    },
+    "hotkeys": {
+      "addHotkey": "添加快捷键",
+      "banner": "点击某个快捷键，然后按下新的组合键。",
+      "enterKey": "输入快捷键",
+      "openSearchPanel": "打开搜索面板",
+      "refreshComments": "刷新弹幕",
+      "toggleEnableDanmaku": "显示/隐藏弹幕",
+      "togglePip": "画中画（实验）",
+      "unmountComments": "卸载弹幕"
+    },
+    "infoPanel": {
+      "enabled": "显示信息面板",
+      "enabledDesc": "在视频上叠加一张卡片，显示已装填的剧集和弹幕数量。"
+    },
+    "language": "语言",
+    "matchLocalDanmaku": "匹配本地弹幕",
+    "matchLocalDanmakuDesc": "自动匹配本地文件中的弹幕。",
+    "menu": {
+      "aboutSubtitle": "帮助、致谢、许可",
+      "aboutSupport": "关于与支持",
+      "advancedSubtitle": "诊断、实验性选项",
+      "cloudReady": "可使用云备份",
+      "data": "数据",
+      "general": "通用",
+      "localOnly": "本地备份",
+      "playback": "播放",
+      "retentionDays_other": "保留：{{count}} 天",
+      "retentionOff": "未启用保留",
+      "shortcutsBound_other": "已绑定 {{count}} 个快捷键"
+    },
+    "name": "设置",
+    "pages": {
+      "advanced": "高级设置",
+      "auth": "账号",
+      "backup": "备份",
+      "dataManagement": "数据管理",
+      "help": "关于",
+      "hotkeys": "快捷键",
+      "player": "播放器设置"
+    },
+    "player": {
+      "inPlayerControls": "播放器内控制",
+      "showDanmakuTimeline": "显示弹幕密度",
+      "showDanmakuTimelineDesc": "沿视频底部绘制弹幕密度图。",
+      "showOffsetChip": "显示时间偏移控件",
+      "showOffsetChipDesc": "在弹幕密度图上方显示一个手柄，拖动它即可让弹幕和视频对上。",
+      "showSkipButton": "显示跳过按钮（OP/ED）",
+      "showSkipButtonDesc": "在片头和片尾显示一键跳过按钮。",
+      "timelineGroup": "弹幕时间轴"
+    },
+    "restrictInitiatorDomain": "仅修改本扩展发出的请求",
+    "restrictInitiatorDomainDesc": "将网络规则范围限制在本扩展。",
+    "retentionPolicy": {
+      "alert": {
+        "nEpisodesDeleted_other": "已删除{{count}}集",
+        "nothingToPurge": "没有超过{{days}}天保留期限的剧集"
+      },
+      "deleteEpisodesAfter": "剧集保留时间",
+      "enabled": "启用自动删除",
+      "enabledDescEpisodes": "自动删除超过下方期限未更新的已下载剧集。",
+      "purgeConfirm": {
+        "confirm": "清理",
+        "content_other": "将删除{{count}}集超过{{days}}天保留期限未更新的已下载剧集及其弹幕，导入的剧集会保留。此操作无法撤销，确定吗？",
+        "title": "清理旧剧集"
+      },
+      "purgeDisabled": "开启保留策略后才能清理旧剧集。",
+      "purgeNow": "立即清理",
+      "title": "保留策略",
+      "tooltip": {
+        "nextPurge": "下次清理时间：{{time}}"
+      }
+    },
+    "searchUsingSimplified": "使用简体中文搜索",
+    "searchUsingSimplifiedDesc": "搜索时将繁体转换为简体。",
+    "showFloatingButton": "显示浮动按钮",
+    "showFloatingButtonDesc": "在视频页面显示快捷操作按钮。",
+    "submit": "提交",
+    "theme": {
+      "switchToDark": "切换到深色主题",
+      "switchToLight": "切换到浅色主题",
+      "switchToSystem": "切换到跟随系统主题"
+    },
+    "uploadDebugData": "提交调试数据",
+    "uploadDebugDataDesc": "上传诊断数据并复制参考 ID。",
+    "uploadDebugDataSuccess": "提交成功 {{ id }}"
+  },
+  "optionsUpgrade": {
+    "failed": "你的设置未能更新到此版本，原有设置已保留。",
+    "openToRetry": "弹幕任何地方未能更新设置，点击打开后重试。"
+  },
+  "providers": {
+    "add": {
+      "dandanplay": "弹弹play 兼容服务器",
+      "dandanplayHint": "自建或第三方服务器",
+      "manifest": "从清单创建自定义弹幕源",
+      "manifestHint": "高级：以 JSON 编写弹幕源"
+    },
+    "alert": {
+      "created": "弹幕源已创建",
+      "deleted": "弹幕源已删除",
+      "updated": "弹幕源已更新"
+    },
+    "attention": {
+      "optionalTitle": "可选登录",
+      "signIn": "登录",
+      "signInHint": "登录以获取完整弹幕"
+    },
+    "catalog": {
+      "checked": {
+        "days_other": "{{count}} 天前检查",
+        "hours_other": "{{count}} 小时前检查",
+        "justNow": "刚刚检查",
+        "minutes_other": "{{count}} 分钟前检查",
+        "never": "尚未检查"
+      },
+      "empty": "所有弹幕源均已安装",
+      "error": "加载弹幕源目录失败",
+      "import": "导入",
+      "noMatch": "没有匹配的弹幕源",
+      "title": "弹幕源目录",
+      "version": "v{{version}}"
+    },
+    "delete": {
+      "confirm": "删除“{{name}}”？将取消关注来自该弹幕源的番剧，已保存的番剧也无法再刷新。重新添加该弹幕源不会恢复关注。",
+      "manifestConfirm": "删除“{{name}}”？这将移除该清单及其实例，取消关注来自它的番剧，已保存的弹幕也无法再刷新。",
+      "manifestTitle": "删除自定义弹幕源",
+      "title": "删除弹幕源"
+    },
+    "editor": {
+      "addItem": "添加",
+      "builtinServerLocked": "内置弹幕源的服务器设置不能修改。如需使用其他服务器，请添加实例。",
+      "manifest": {
+        "beta": "测试版",
+        "createTitle": "自定义弹幕源",
+        "duplicate": "复制",
+        "editTitle": "编辑清单",
+        "importFailed": "清单已保存，但创建弹幕源失败：{{message}}。请从列表中导入。",
+        "invalidJson": "JSON 格式错误",
+        "invalidManifest": "清单不符合规范",
+        "json": "清单 JSON",
+        "loadFailed": "加载清单源码失败。",
+        "notFound": "此弹幕源没有可用的清单源码。",
+        "requiredConfig": "该清单包含没有默认值的必填项，无法保存为默认弹幕源。",
+        "saved": "清单已保存",
+        "valid": "清单有效",
+        "validateFailed": "校验清单失败",
+        "viewSource": "查看源码",
+        "viewTitle": "清单源码"
+      },
+      "name": "名称",
+      "specError": "加载弹幕源设置失败。部分字段缺失，此时保存会丢失这些字段。",
+      "testRun": {
+        "danmakuCount_other": "已获取 {{count}} 条弹幕",
+        "episodes": "剧集（选择一集获取弹幕）",
+        "keyword": "搜索关键词",
+        "results": "结果（选择一部番剧）",
+        "search": "搜索",
+        "title": "测试运行"
+      },
+      "title": {
+        "add": "添加弹幕源",
+        "addDanDanPlay": "添加弹弹play弹幕源",
+        "edit": "编辑弹幕源：{{name}}"
+      },
+      "validation": {
+        "integer": "必须是整数",
+        "maximum": "不能大于 {{max}}",
+        "maxLength": "不能超过 {{max}} 个字符",
+        "minimum": "不能小于 {{min}}",
+        "minLength": "不能少于 {{min}} 个字符",
+        "pattern": "必须匹配模式 {{pattern}}",
+        "required": "此项为必填项",
+        "requiredAlternatives": "请填写{{fields}}",
+        "url": "不是有效的 URL"
+      }
+    },
+    "error": {
+      "danmakuUnsupported": "{{name}} 不支持获取弹幕",
+      "episodesUnsupported": "{{name}} 不支持获取剧集列表",
+      "searchUnsupported": "{{name}} 不支持搜索",
+      "seasonRefreshUnsupported": "{{name}} 不支持刷新番剧信息",
+      "sourceUnavailable": "{{name}} 暂时无法使用"
+    },
+    "filter": {
+      "placeholder": "筛选弹幕源"
+    },
+    "incompatible": {
+      "apiVersion": "使用了 API 版本 {{version}}，当前版本的扩展不支持。",
+      "engineVersion": "需要 {{version}} 或更高版本的引擎。请更新扩展后使用。",
+      "title": "部分弹幕源无法在当前版本运行"
+    },
+    "installed": {
+      "addDefaultInstance": "添加默认实例",
+      "addInstance": "添加实例",
+      "builtIn": "内置",
+      "custom": "自定义",
+      "empty": "没有匹配的弹幕源",
+      "instances_other": "{{count}} 个实例",
+      "none": "未安装弹幕源",
+      "reorder": "排序",
+      "reorderDone": "完成",
+      "title": "已安装"
+    },
+    "instance": {
+      "defaultName": "自建弹弹play"
+    },
+    "name": "弹幕源",
+    "updates": {
+      "failed": "更新失败",
+      "title": "有可用更新",
+      "update": "更新",
+      "updateAll": "全部更新",
+      "updating": "更新中…",
+      "version": "v{{from}} → v{{to}}"
+    }
+  },
+  "searchPage": {
+    "alert": {
+      "mappingFailed": "标题映射失败：{{message}}",
+      "mappingSuccess": "标题映射成功"
+    },
+    "episodesHint": "点击剧集下载弹幕。已下载的剧集会显示在弹幕库中。",
+    "epsCount_other": "{{count}} 集",
+    "error": {
+      "network": "无法连接{{name}}，请检查网络后重试。",
+      "noProviders": "没有启用的弹幕源，请在「弹幕源」页启用。",
+      "noResultFound": "没有找到结果，请尝试其他关键词"
+    },
+    "filterEpisodes": "筛选剧集…",
+    "history": {
+      "clear": "清除",
+      "recent": "最近"
+    },
+    "moreSources": "更多弹幕源",
+    "noEpisodes": "没有剧集",
+    "noEpisodesDetail": "该来源没有这部作品的剧集，可能已被网站下架。",
+    "noMatchingEpisodes": "没有匹配的剧集",
+    "parse": {
+      "alert": {
+        "importSuccess": "导入成功"
+      },
+      "failed": "无法解析此链接",
+      "import": "获取弹幕",
+      "networkError": "无法连接该网站，请检查网络后重试。",
+      "noSource": "没有弹幕源能解析此链接",
+      "parse": "解析",
+      "parsed": "已解析",
+      "searchInstead": "改为按标题搜索",
+      "urlDetected": "检测到链接，改为解析"
+    },
+    "resultsCount_other": "{{count}} 个结果",
+    "retrySearch": "重试",
+    "search": "搜索",
+    "searchPlaceholder": "搜索标题或粘贴视频链接…",
+    "settings": {
+      "simplifiedHelper": "搜索前将关键词转换为简体中文。",
+      "sources": "弹幕源",
+      "title": "设置"
+    },
+    "signInRequired": "{{name}}需要登录才能搜索",
+    "title": "搜索",
+    "titleMapping": "标题映射",
+    "titleMappingDialog": {
+      "confirmation": "是否将“{{original}}”映射为“{{mapped}}”？",
+      "searchOnly": "不映射，仅搜索"
+    }
+  },
+  "selectorPage": {
+    "hint": "{{name}} 有多个匹配的季，点击一项即可装填弹幕。",
+    "likely": "可能匹配",
+    "noAnimeFound": "没有可供选择的内容",
+    "notHere": "都不是？",
+    "otherResults": "其他结果",
+    "searchManually": "手动搜索",
+    "title": "这是哪一季？"
+  },
+  "skipButton": {
+    "skipTo": "空降至 {{time}}"
+  },
+  "stylePage": {
+    "customCssDescription": "自定义 CSS 将应用到每条弹幕，并覆盖其他样式设置。",
+    "distribution": "弹幕分布",
+    "font": "字体",
+    "interval": "发射间隔",
+    "maxOnScreen": "最大同屏弹幕数",
+    "name": "弹幕设置",
+    "occlusion": "显示在人物后方",
+    "occlusionCaption": "适用于真人视频。内置的真人模型不适用于动画。",
+    "occlusionConfidence": "置信度阈值",
+    "occlusionEdgeSoftness": "边缘柔化",
+    "occlusionError": {
+      "crossOrigin": "已关闭遮挡：该视频来自其他网站，且该网站不允许读取画面。",
+      "drm": "已关闭遮挡：该视频受 DRM 保护，无法读取画面。",
+      "init": "加载遮挡模型失败。",
+      "segmentFailing": "遮挡已停止：模型在该视频上持续出错。",
+      "unavailable": "该视频不支持遮挡功能。",
+      "unreadable": "已关闭遮挡：无法读取该视频的画面，站点可能拦截了额外的请求。",
+      "webgpuUnavailable": "该遮挡模型需要 WebGPU，但浏览器无法使用 GPU。请切换到真人模型。"
+    },
+    "occlusionExperimental": "实验性",
+    "occlusionModels": {
+      "active": "使用中",
+      "builtIn": "内置",
+      "delete": "删除",
+      "deleteError": "删除模型失败",
+      "download": "下载",
+      "downloaded": "已下载（{{size}}）",
+      "downloadError": "下载模型失败",
+      "empty": "暂无可用模型",
+      "notDownloaded": "未下载",
+      "notDownloadedSize": "未下载（{{size}}）",
+      "refresh": "刷新",
+      "refreshError": "刷新模型失败",
+      "title": "模型",
+      "webgpuUnavailable": "需要 WebGPU，但浏览器无法使用 GPU"
+    },
+    "occlusionQuality": "性能",
+    "occlusionQualityHigh": "高",
+    "occlusionQualityLow": "低",
+    "occlusionQualityMedium": "中",
+    "occlusionStatus": {
+      "downloadingModel": "正在下载遮挡模型。只需下载一次，可能需要一些时间。"
+    },
+    "offset": "时间偏移",
+    "opacity": "不透明度",
+    "orderDistribution": "顺序",
+    "overlap": "重叠比例",
+    "randomDistribution": "均匀",
+    "safeZone": {
+      "y": "Y轴显示范围"
+    },
+    "safeZones": "显示区域",
+    "size": "字体大小",
+    "specialDanmaku": "特殊弹幕",
+    "specialDanmakuConfig": {
+      "showBottom": "显示底部弹幕",
+      "showTop": "显示顶部弹幕"
+    },
+    "speed": "弹幕速度",
+    "speedSettings": "速度设置",
+    "style": "样式",
+    "tooltip": {
+      "distribution": "均匀：弹幕将均匀地填充屏幕。顺序：弹幕将从上到下填充屏幕",
+      "interval": "值越小弹幕越密集。过低可能导致卡顿。",
+      "maxOnScreen": "屏幕上显示的弹幕数量不超过此值。超过此值的弹幕将被丢弃。",
+      "occlusion": "实验功能。将弹幕显示在视频中的人物后方。在性能较弱的设备上可能影响流畅度。",
+      "occlusionConfidence": "数值越高，仅在高置信度的人物像素处遮挡弹幕（更精确）。数值越低，遮挡范围越大。",
+      "occlusionEdgeSoftness": "柔化遮罩边缘，使弹幕在人物后方渐隐，而不是生硬地被裁切。",
+      "occlusionQuality": "数值越高，遮罩更新越频繁、分辨率越高，占用更多 CPU/GPU。",
+      "offsetScrubber": "水平拖动或使用滚轮调整，双击手动输入。正值使弹幕延后出现，负值使弹幕提前出现。",
+      "overlap": "允许弹幕重叠以减少弹幕之间的间距，值越高，重叠幅度越大。0表示禁止重叠。",
+      "safeZone": {
+        "y": "Y轴（上下）的显示范围"
+      },
+      "specialDanmaku": "关闭后，将以普通滚动弹幕的形式显示",
+      "trackHeight": "行高越高，弹幕之间的间距越大"
+    },
+    "trackHeight": "弹幕行高",
+    "useCustomCss": "使用自定义 CSS"
+  },
+  "tabs": {
+    "aiProviders": "AI源",
+    "config": "装填配置",
+    "danmaku": "弹幕列表",
+    "debug": "调试",
+    "integration": "自动化",
+    "mount": "弹幕库",
+    "providers": "弹幕源",
+    "search": "搜索番剧",
+    "selector": "选择",
+    "style": "弹幕设置",
+    "titleMapping": "标题映射"
+  },
+  "titleMapping": {
+    "deleteConfirm_other": "确定要删除 {{count}} 个标题映射吗？",
+    "deleteConfirmOne": "确定要删除此标题映射吗？",
+    "empty": "没有标题映射",
+    "emptyHint": "标题映射把视频页面的标题对应到一部番剧。视频与番剧匹配成功时（自动匹配，或在页面上选择搜索结果）会保存一条映射，之后的剧集即可直接匹配。",
+    "noSeasons": "没有可以映射的番剧",
+    "title": "标题映射",
+    "unmapped": "未映射"
+  },
+  "toast": {
+    "region": "通知"
+  },
+  "contextMenu": {
+    "enableOnSite": "在此网站启用弹幕任何地方"
+  }
+}

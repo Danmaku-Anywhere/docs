@@ -1,119 +1,162 @@
 ---
-title: 项目结构
-description: 项目结构
+title: 参与开发
+description: 准备开发环境，运行、测试和打包扩展，提交改动。
+sources:
+  - package.json
+  - mise.toml
+  - pnpm-workspace.yaml
+  - packages/*/package.json
+  - packages/danmaku-anywhere/.env.example
+  - packages/danmaku-anywhere/scripts/open-browser.ts
+  - scripts/pr-title-check.cjs
 ---
 
-import { FileTree, Steps, Tabs, TabItem, Aside } from '@astrojs/starlight/components'
+import { FileTree, Steps, TabItem, Tabs } from '@astrojs/starlight/components'
 
-## 仓库地址
+扩展源码位于 [danmaku-anywhere](https://github.com/Danmaku-Anywhere/danmaku-anywhere) 仓库，仓库采用 pnpm workspace。
 
-https://github.com/Danmaku-Anywhere/danmaku-anywhere
-
-## 开发环境
-
-- `Node.js` 版本以扩展仓库的 `mise.toml` 为准。
-- `pnpm` 版本以扩展仓库 `package.json` 中的 `packageManager` 字段为准。请使用 `pnpm`，不要使用 `npm` 或 `yarn`。
-- Chrome（开发浏览器扩展时由 `dev:browser` 自动启动）
-
-## 项目结构
-
-本项目为`pnpm`多包`workspace`。
-
-<FileTree>
-
-- packages/
-  - **danmaku-anywhere/** - 扩展主体
-    - src/
-      - background/ - 后台脚本（Service Worker）
-      - content/ - 内容脚本
-        - controller/ - 控件
-        - player/ - 弹幕播放器
-      - popup/ - 弹出窗口
-    - e2e/ - Playwright e2e 测试与开发浏览器启动脚本
-  - danmaku-model/ - 共享数据模型（弹幕、剧集、季度等）与 XML 转换，扩展与 Web 应用共用
-  - extension-protocol/ - 扩展与 Web 应用之间的消息格式
-  - danmaku-engine/ - 弹幕渲染器
-  - media-title/ - 从视频标题中解析番剧信息
-  - mock-site/ - 测试用的模拟视频网站
-  - web-scraper/ - 网页/媒体元数据抓取，仅供扩展使用
-  - integration-policy/ - 站点集成策略 schema
-- package.json
-
-</FileTree>
-
-## 安装
+## 准备环境
 
 <Steps>
 
-1. 安装依赖
-   ```bash
+1. 安装 Node.js 和 pnpm。Node.js 版本以仓库的 `mise.toml` 为准，pnpm 版本以 `package.json` 中的 `packageManager` 字段为准。不要使用 npm 或 yarn。
+
+2. 在仓库根目录安装依赖。
+
+   ```sh
    pnpm install
    ```
-2. 在扩展仓库根目录构建共享包
-   ```bash
+
+3. 在仓库根目录构建共享包。首次运行开发模式前必须执行这一步。
+
+   ```sh
    pnpm build:packages
    ```
+
+4. 复制示例环境变量文件。它指定了扩展连接的测试后端。没有这个文件，内置弹弹play、内置 AI 和弹幕源目录都无法使用。在仓库根目录执行：
+
+   ```sh wrap
+   cp packages/danmaku-anywhere/.env.example packages/danmaku-anywhere/.env
+   ```
+
 </Steps>
 
-## 开发
+## 运行扩展
 
-### 浏览器扩展
-
-扩展位于 `packages/danmaku-anywhere`。
+在 `packages/danmaku-anywhere` 目录中运行以下命令。
 
 <Tabs>
-  <TabItem label="Chrome">
+  <TabItem label="Chromium">
 
-    推荐使用 `dev:browser`，会自动启动一个独立的 Chrome 实例，并加载扩展：
-
-    ```bash
+    ```sh
     pnpm dev:browser
     ```
 
-    支持HMR，改动源码会自动刷新。用户配置保存在 `packages/danmaku-anywhere/.playwright-profile`，可重复使用。
+    该命令会启动开发服务器，并打开一个已加载扩展的独立 Chromium 实例。修改源码后，扩展会自动更新。
+
+    浏览器配置保存在 `.playwright-profile` 中，下次启动时会继续使用。
+
+    首次运行时，如果提示找不到浏览器，执行以下命令安装 Chromium。
+
+    ```sh
+    pnpm exec playwright install chromium
+    ```
 
   </TabItem>
   <TabItem label="Firefox">
-    Firefox开发需要`web-ext`，每次改动后需要重新构建
 
-    用`--watch`选项运行构建命令
-    ```bash
+    在一个终端中运行以下命令。
+
+    ```sh
     pnpm build:firefox --watch
     ```
 
-    另开一个终端运行
-    ```bash
+    在另一个终端中启动 Firefox。
+
+    ```sh
     pnpm start:firefox
     ```
 
   </TabItem>
-</Tabs>
+  <TabItem label="网页预览">
 
-#### 构建
-
-<Tabs>
-  <TabItem label="Chrome">
-
-    ```bash
-    pnpm package
+    ```sh
+    pnpm standalone:dev
     ```
 
-  </TabItem>
-  <TabItem label="Firefox">
-
-    ```bash
-    pnpm package:firefox
-    ```
+    该命令会在模拟的视频网站上展示扩展界面并播放弹幕，无需安装扩展。预览环境没有后端，也无法访问真实的弹幕源。
 
   </TabItem>
 </Tabs>
 
-输出在 `packages/danmaku-anywhere/package`。
+## 检查改动
 
-### 相关仓库
+以下命令在 `packages/danmaku-anywhere` 目录中运行。
 
-[Web 应用仓库](https://github.com/Danmaku-Anywhere/web)包含一个基于 Kazumi 规则的 Angular 看番网站和 `bangumi-api` 包。网站需要搭配浏览器扩展才能使用全部功能。
+| 命令 | 作用 |
+| --- | --- |
+| `pnpm lint` | 检查类型和代码规范，格式化代码。会直接修改文件。 |
+| `pnpm test` | 运行单元测试。 |
+| `pnpm test:e2e <文件路径>` | 运行指定的端到端测试。先用 `VITE_DA_ENV=e2e pnpm build` 构建。完整测试由 CI 运行。 |
+| `pnpm i18n extract` | 新增或修改界面文字后，运行此命令更新翻译文件，再补上中文翻译。 |
 
-[后端仓库](https://github.com/Danmaku-Anywhere/backend)包含一个 Cloudflare Worker，负责与弹弹play API 交互、提供 AI 服务，以及代理弹幕源目录。
+## 构建安装包
 
-开发说明请参阅两个仓库各自的 README。
+以下命令在 `packages/danmaku-anywhere` 目录中运行。
+
+构建并打包 Chromium 扩展。
+
+```sh
+pnpm build
+pnpm package
+```
+
+构建并打包 Firefox 扩展。
+
+```sh
+pnpm build:firefox
+pnpm package:firefox
+```
+
+安装包输出到 `packages/danmaku-anywhere/package`。
+
+## 提交 Pull Request
+
+- 标题格式为 `(类型) 说明 [任务编号]`。类型为 `extension`、`app`、`proxy`、`chore` 或 `docs`，任务编号由维护者分配。
+- 如果界面有变化，附上改动前后的截图。
+- 如果改动影响用户能看到的行为，补充端到端测试。
+
+完整的代码约定见仓库的 `CLAUDE.md` 和各包的 `AGENTS.md`。
+
+## 目录结构
+
+<FileTree>
+
+- packages/
+  - **danmaku-anywhere/** 扩展主体
+    - src/
+      - background/ 后台脚本
+      - content/ 内容脚本
+        - controller/ 控件：悬浮按钮、悬浮面板、自动匹配
+        - player/ 播放器：查找视频、渲染弹幕
+        - shadowHook/ 运行在页面环境，用于发现 Shadow DOM
+      - popup/ 扩展弹窗
+      - common/ 各部分共用的代码
+      - standalone/ 网页预览
+    - e2e/ 端到端测试
+  - danmaku-engine/ 弹幕渲染引擎
+  - danmaku-model/ 弹幕、剧集等数据模型和 XML 转换
+  - extension-protocol/ 扩展与网页之间的消息格式
+  - integration-policy/ XPath 规则的格式和版本迁移
+  - media-title/ 从标题和文件名中识别番剧名称、季数和集数
+  - mock-site/ 模拟视频网站，用于网页预览和测试
+  - web-scraper/ 从网页提取数据
+- legacy/ 已停止维护的旧项目
+
+</FileTree>
+
+## 相关仓库
+
+- [web](https://github.com/Danmaku-Anywhere/web) 是配合扩展使用的 Angular 网页应用。
+- [backend](https://github.com/Danmaku-Anywhere/backend) 是运行在 Cloudflare Workers 上的后端，负责转发内置弹弹play 的请求，并提供内置 AI、弹幕源目录和云备份。
+- [docs](https://github.com/Danmaku-Anywhere/docs) 是本文档站的源码仓库。

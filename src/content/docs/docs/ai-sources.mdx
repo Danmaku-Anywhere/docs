@@ -1,0 +1,97 @@
+---
+title: AI源
+description: 选择 AI匹配使用的服务，了解扩展会发送哪些页面内容，以及如何保存密钥。
+sources:
+  - packages/danmaku-anywhere/src/popup/pages/ai/**
+  - packages/danmaku-anywhere/src/common/options/aiProviderConfig/**
+  - packages/danmaku-anywhere/src/common/options/mountConfig/components/MountConfigAiSettingsForm.tsx
+  - packages/danmaku-anywhere/src/content/controller/ui/floatingPanel/pages/integrationPolicy/editor/AiSettingsEditor.tsx
+  - packages/danmaku-anywhere/src/content/controller/danmaku/integration/observers/AiIntegrationObserver.ts
+  - packages/danmaku-anywhere/src/common/ai/**
+  - packages/danmaku-anywhere/src/background/services/GenAIService.ts
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components'
+import Shot from '../../../components/Shot.astro'
+import Ui from '../../../components/Ui.astro'
+
+AI源是 AI匹配用来识别番剧名称和集数的服务。初次使用，选择内置 AI源即可。
+
+## 内置 AI源
+
+<Ui k="ai.builtInName" /> 由本项目运行，无需设置或填写密钥。该 AI源无法编辑、停用或删除。
+
+如果请求失败，请稍后重试。
+
+## 添加自己的 AI源
+
+你可以使用任何提供 OpenAI 兼容接口的服务，包括在自己电脑上运行的模型。
+
+<Steps>
+
+1. 打开扩展弹窗，切换到 <Ui k="tabs.aiProviders" />，点击 <Ui k="common.add" />。
+
+2. 填写以下信息：
+   - <Ui k="common.name" />：填写一个便于辨认的名称。
+   - <Ui k="ai.baseUrl" />：填写 API 地址，通常以 `/v1` 结尾，例如 `https://llm.example.com/v1`。
+   - <Ui k="ai.apiKey" />：填写服务商提供的密钥。如果该服务不需要密钥，请留空。
+   - <Ui k="ai.model" />：填写服务提供的模型名称。
+
+3. 点击 <Ui k="ai.testConnection" />。扩展会向你填写的地址发送一次简短的请求，服务商可能会为此收费。看到 <Ui k="ai.testConnectionSuccess" /> 后再继续。
+
+4. 点击 <Ui k="common.save" />。
+
+</Steps>
+
+<Shot name="ai-sources" alt="AI源列表中有内置 AI源和用户添加的自建模型，后者的地址为 https://llm.example.com/v1" caption="添加后，你可以在列表中看到自己的 AI源。" small />
+
+如果服务需要额外参数，展开 <Ui k="common.advanced" />，按需填写 <Ui k="ai.queryParams" />、<Ui k="ai.headers" /> 和 <Ui k="ai.providerOptions" />，其中 <Ui k="ai.providerOptions" /> 的值使用 JSON 格式。大多数情况下留空即可。
+
+添加 AI源后，扩展不会自动切换到新的 AI源。你还需要[为网站选择 AI源](#为网站选择-ai源)。
+
+## 为网站选择 AI源
+
+你可以为每个网站单独选择 AI源。新网站默认使用内置 AI源。
+
+<Steps>
+
+1. 在播放页打开悬浮面板，切换到 <Ui k="tabs.integration" />，选择 <Ui k="integration.mode.ai.label" />。
+
+2. 点击 <Ui k="ai.configure" />，在 <Ui k="ai.providerTypeName" /> 中选择要使用的 AI源。
+
+3. 点击 <Ui k="common.save" />。
+
+</Steps>
+
+在 AI源列表中停用的 AI源仍会出现在这里，但向该 AI源发送的请求会失败。
+
+## 自定义提示词
+
+只有使用自己的 AI源时，才能自定义提示词。在选择 AI源的设置页中，你可以在 <Ui k="integration.ai.customPrompt" /> 一栏补充说明该网站的标题格式。例如：
+
+```text wrap
+页面标题的格式是“番剧名 | 集数 | 网站名”，请取第二段作为集数。
+```
+
+扩展会把这段文字附在 <Ui k="integration.ai.systemPrompt" /> 之后。你可以查看系统提示词，但不能修改。
+
+## 发送的内容
+
+检测到视频约 2 秒后，扩展会发送页面中 `title`、`meta` 和 `h1` 到 `h6` 元素的内容，最多约 4000 个字符。视频和页面其余内容不会发送。
+
+标题中还可能包含其他信息，例如有些网站会在标题中显示你的用户名。
+
+- 使用内置 AI源时，扩展会将这些内容发送到本项目的服务器。
+- 使用自己的 AI源时，扩展会将这些内容直接发送到你填写的地址。
+
+如果页面内容不变，扩展会在 5 分钟内沿用上次的识别结果。即使更换了 AI源或修改了提示词也是如此。在手动和 XPath 模式下，扩展不会向 AI源发送任何内容。
+
+## API密钥的保存
+
+<Aside type="caution">
+
+密钥保存在浏览器的同步存储中，扩展不会对密钥加密。开启浏览器同步后，密钥会同步到登录同一浏览器账号的其他设备。
+
+设置备份也包含可直接读取的密钥。切勿将备份文件分享给他人。建议使用设有消费上限的密钥。如果密钥泄露，请立即撤销。
+
+</Aside>
