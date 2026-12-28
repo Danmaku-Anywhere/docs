@@ -1,0 +1,152 @@
+---
+import { Image } from 'astro:assets'
+import hero from '../../assets/shots/hero.webp'
+
+interface Props {
+  alt: string
+}
+
+const { alt } = Astro.props
+const left = ['来了来了', '第一话打卡', '画面太美了']
+const right = ['前方高能', '合影留念', '这段配乐绝了']
+---
+
+<div class="stage not-content">
+  <div class="pills left" aria-hidden="true" data-pagefind-ignore>
+    {left.map((text) => <span>{text}</span>)}
+  </div>
+  <div class="pills right" aria-hidden="true" data-pagefind-ignore>
+    {right.map((text) => <span>{text}</span>)}
+  </div>
+  <Image
+    src={hero}
+    alt={alt}
+    widths={[480, 720, 960, 1280, hero.width]}
+    sizes="(max-width: 67.5rem) calc(100vw - 2rem), 67.5rem"
+    quality="high"
+    loading="eager"
+    fetchpriority="high"
+  />
+</div>
+
+<style>
+  .stage {
+    position: relative;
+  }
+
+  img {
+    display: block;
+    width: min(100%, max(36rem, (100svh - 24rem) * 16 / 9));
+    height: auto;
+    margin-inline: auto;
+    border-radius: 1rem;
+    box-shadow: 0 1.5rem 3rem -1.5rem rgb(18 26 61 / 45%);
+  }
+
+  .pills {
+    display: none;
+  }
+
+  .pills span {
+    width: max-content;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999rem;
+    color: #0d1436;
+    font-size: var(--sl-text-sm);
+    font-weight: 700;
+  }
+
+  .pills span:nth-child(1) {
+    background: #9fe3d0;
+  }
+
+  .pills span:nth-child(2) {
+    background: #f8a8c0;
+  }
+
+  .pills span:nth-child(3) {
+    background: #ffe08a;
+  }
+
+  .right span:nth-child(1) {
+    background: #ffe08a;
+  }
+
+  .right span:nth-child(2) {
+    background: #bfe3ff;
+  }
+
+  .right span:nth-child(3) {
+    background: #f8a8c0;
+  }
+
+  @media (min-width: 64rem) {
+    .pills {
+      position: absolute;
+      bottom: calc(100% + 1.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .left {
+      left: 0;
+    }
+
+    .right {
+      right: 0;
+      align-items: flex-end;
+    }
+
+    .left span:nth-child(1) {
+      margin-left: 5rem;
+    }
+
+    .left span:nth-child(3) {
+      margin-left: 7rem;
+    }
+
+    .right span:nth-child(1) {
+      margin-right: 7rem;
+    }
+
+    .right span:nth-child(3) {
+      margin-right: 4rem;
+    }
+  }
+
+  :global(.hero) {
+    grid-template-columns: 100%;
+    padding-block: 1.5rem 0.5rem;
+  }
+
+  :global(.hero .stack) {
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  :global(.hero .copy) {
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  :global(.hero .actions) {
+    justify-content: center;
+  }
+
+  :global(.hero h1) {
+    font-size: clamp(2rem, 1.25rem + 3vw, 3.5rem);
+    font-weight: 800;
+  }
+
+  :global(.hero h1 em) {
+    color: var(--sl-color-text-accent);
+    font-style: normal;
+  }
+
+  :global(.hero .tagline) {
+    max-width: 38rem;
+    text-wrap: balance;
+    font-size: var(--sl-text-lg);
+  }
+</style>

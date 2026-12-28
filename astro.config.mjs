@@ -34,116 +34,53 @@ export default defineConfig({
       ],
       sidebar: [
         {
-          label: 'downloads',
-          translations: {
-            'zh-CN': '下载',
-            en: 'Downloads',
-          },
-          link: '/downloads',
-        },
-        {
-          label: 'getting-started',
-          translations: {
-            'zh-CN': '快速上手',
-            en: 'Getting Started',
-          },
-          link: '/getting-started',
-        },
-        {
-          label: 'faq',
-          translations: {
-            'zh-CN': '常见问题',
-            en: 'FAQ',
-          },
-          link: '/faq',
-        },
-        {
-          label: 'configuration',
-          translations: {
-            'zh-CN': '配置',
-            en: 'Configuration',
-          },
+          label: '开始使用',
+          translations: { en: 'Getting Started' },
           items: [
-            {
-              label: 'danmaku',
-              translations: {
-                'zh-CN': '弹幕来源',
-                en: 'Danmaku Source',
-              },
-              link: '/docs/danmaku',
-            },
-            {
-              label: 'danmaku-manifest',
-              translations: {
-                'zh-CN': '弹幕清单',
-                en: 'Danmaku Manifest',
-              },
-              link: '/docs/danmaku-manifest',
-            },
-            {
-              label: 'mount-profile',
-              translations: {
-                'zh-CN': '装填配置',
-                en: 'Mount Profile',
-              },
-              link: '/docs/mount-profile',
-            },
-            {
-              label: 'integration-policy',
-              translations: {
-                'zh-CN': '自动匹配',
-                en: 'Automatic Matching',
-              },
-              link: '/docs/integration-policy',
-            },
-            {
-              label: 'custom-css',
-              translations: {
-                'zh-CN': '自定义样式',
-                en: 'Custom CSS',
-              },
-              link: '/docs/custom-css',
-            },
+            { label: '下载', translations: { en: 'Downloads' }, link: '/downloads' },
+            { label: '快速上手', translations: { en: 'Getting Started' }, link: '/getting-started' },
+            { label: '常见问题', translations: { en: 'FAQ' }, link: '/faq' },
           ],
         },
         {
-          label: 'development',
-          translations: {
-            'zh-CN': '开发',
-            en: 'Development',
-          },
+          label: '使用指南',
+          translations: { en: 'User Guide' },
           items: [
-            {
-              label: 'structure',
-              translations: {
-                'zh-CN': '项目结构',
-                en: 'Project Structure',
-              },
-              link: '/development/structure',
-            },
-            {
-              label: 'limitations',
-              translations: {
-                'zh-CN': '技术细节',
-                en: 'Implementation Details',
-              },
-              link: '/development/limitations',
-            },
+            { label: '搜索与下载弹幕', translations: { en: 'Search and Download' }, link: '/docs/search' },
+            { label: '弹幕库', translations: { en: 'Library' }, link: '/docs/library' },
+            { label: '播放与时间轴', translations: { en: 'Playback and Timeline' }, link: '/docs/player' },
+            { label: '弹幕设置', translations: { en: 'Danmaku Settings' }, link: '/docs/styles' },
+            { label: '设置与备份', translations: { en: 'Settings and Backup' }, link: '/docs/settings' },
           ],
         },
         {
-          label: 'change-log',
-          translations: { 'zh-CN': '更新日志', en: 'Change Log' },
-          link: '/change-log',
+          label: '自动化',
+          translations: { en: 'Automation' },
+          items: [
+            { label: '装填配置', translations: { en: 'Mount Profile' }, link: '/docs/mount-profile' },
+            { label: '自动化', translations: { en: 'Automatic Matching' }, link: '/docs/integration-policy' },
+            { label: 'XPath 规则', translations: { en: 'XPath Rules' }, link: '/docs/xpath-rules' },
+            { label: 'AI源', translations: { en: 'AI Providers' }, link: '/docs/ai-sources' },
+          ],
         },
         {
-          label: 'plex-danmaku',
-          translations: {
-            'zh-CN': 'Plex Danmaku',
-            en: 'Plex Danmaku',
-          },
-          link: '/plex-danmaku',
+          label: '弹幕源',
+          translations: { en: 'Danmaku Sources' },
+          items: [
+            { label: '弹幕源', translations: { en: 'Danmaku Source' }, link: '/docs/danmaku' },
+            { label: '自定义弹幕源', translations: { en: 'Custom Danmaku Source' }, link: '/docs/danmaku-manifest' },
+          ],
         },
+        {
+          label: '进阶与开发',
+          translations: { en: 'Advanced and Development' },
+          items: [
+            { label: '自定义 CSS', translations: { en: 'Custom CSS' }, link: '/docs/custom-css' },
+            { label: '参与开发', translations: { en: 'Project Structure' }, link: '/development/structure' },
+            { label: '技术细节', translations: { en: 'Implementation Details' }, link: '/development/limitations' },
+          ],
+        },
+        { label: '更新日志', translations: { en: 'Change Log' }, link: '/change-log' },
       ],
       defaultLocale: 'root',
       locales: {

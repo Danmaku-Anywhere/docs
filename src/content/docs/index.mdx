@@ -1,41 +1,60 @@
 ---
-title: 主页
-description: 没有弹幕怎么看番？“弹幕任何地方”是一个可以在任何视频网站上加载弹幕的浏览器扩展
+title: 弹幕任何地方
+description: 弹幕任何地方是一款免费开源的浏览器扩展，能在几乎任何视频网站的画面上显示弹幕。
 template: splash
+sources:
+  - packages/danmaku-anywhere/_locales/**
+  - packages/danmaku-anywhere/manifest.ts
 hero:
-  title: 弹幕任何地方
-  tagline: 没有弹幕怎么看番？“弹幕任何地方”是一个可以在任何视频网站上加载弹幕的浏览器扩展
-  image:
-    alt: 弹幕任何地方 Logo
-    file: ../../assets/logo-circle.png
+  title: 在视频网站上看<em>弹幕</em>
+  tagline: 弹幕任何地方是一款免费开源的浏览器扩展，能在几乎任何视频网站的画面上显示弹幕。
   actions:
     - text: 下载
-      link: /downloads
+      link: /downloads/
       icon: right-arrow
-      variant: primary
-      attrs:
-        rel: me
     - text: 快速上手
       link: /getting-started/
       variant: secondary
-      icon: right-arrow
-      attrs:
-        rel: me
 ---
 
-import { CardGrid, Card } from "@astrojs/starlight/components";
+import Clip from '../../components/Clip.astro'
+import Feature from '../../components/home/Feature.astro'
+import Finish from '../../components/home/Finish.astro'
+import Panel from '../../components/home/Panel.astro'
+import Panels from '../../components/home/Panels.astro'
+import Places from '../../components/home/Places.astro'
+import Stage from '../../components/home/Stage.astro'
+import library from '../../assets/shots/library-expanded.webp'
+import block from '../../assets/shots/styles-block.webp'
 
-<CardGrid>
-  <Card title="适用于任何视频网站" icon="star">
-    彻底解决看番无弹幕的问题。
-  </Card>
-  <Card title="自动匹配弹幕" icon="rocket">
-    使用AI或自定义的适配规则来实现弹幕的自动匹配。
-  </Card>
-  <Card title="多个弹幕来源" icon="document">
-    从多个弹幕源获取弹幕，支持手动导入其他来源的弹幕文件。
-  </Card>
-  <Card title="自定义弹幕样式" icon="puzzle">
-    设置弹幕的大小，上下边距，时间轴等。
-  </Card>
-</CardGrid>
+<Stage alt="黄昏的海边铁道口，两名学生背对镜头，彩色弹幕飘过动画画面。" />
+
+<Feature title="自动装填弹幕" href="/docs/integration-policy/" link="设置自动化">
+  开启自动化后，扩展会用 AI 或自定义规则识别正在播放的番剧和集数，自动查找并装填弹幕。换到下一集时，扩展会重新匹配。
+  <Clip slot="media" name="clip-match" alt="在示例网站上点击下一话后，新一集的弹幕自动出现在画面上。" />
+</Feature>
+
+<Feature title="对齐时间轴" href="/docs/player/" link="调整弹幕时间" flip>
+  弹幕与画面错开时，左右拖动画面上的控件，让弹幕提前或延后。一集拆成几段视频时，可以用分段模式让弹幕接着显示。
+  <Clip slot="media" name="clip-offset" alt="左右拖动画面左侧时间偏移控件上的数值，弹幕随之提前或延后。" />
+</Feature>
+
+<Panels>
+  <Panel title="样式与过滤" href="/docs/styles/" link="设置样式与过滤规则" image={block} alt="弹幕设置的屏蔽页列出四条屏蔽规则，下方有一个测试框。" tint="pink">
+    调整弹幕的不透明度、字体大小、速度和显示区域。用关键词或正则表达式屏蔽弹幕，也可以把重复弹幕合并成一条，显示重复次数。
+  </Panel>
+  <Panel title="弹幕库与导入" href="/docs/library/" link="管理弹幕库" image={library} alt="弹幕库中列出几部番剧，其中一部已展开，显示五集和每集的弹幕数。" tint="sky">
+    下载过的弹幕保存在本机，可以再次装填或导出。你也可以导入 XML、JSON、ZIP 文件或整个文件夹。
+  </Panel>
+</Panels>
+
+<Places
+  title="在哪里可以用"
+  places={[
+    { name: '视频网站', text: '每个视频网站只需启用一次扩展。未启用的网站不会显示弹幕。' },
+    { name: '自建媒体服务器', text: '用浏览器打开媒体服务器的网页即可使用，也支持局域网地址。' },
+    { name: '桌面与安卓浏览器', text: '桌面端支持 Chrome、Edge、Opera 和 Firefox。安卓端支持 Firefox 和支持安装 crx 文件的其他浏览器。不支持 Safari 和 iOS。' },
+  ]}
+/>
+
+<Finish title="安装弹幕任何地方" text="安装后，在视频网站上启用扩展，搜索番剧就能看到弹幕。" action="下载" href="/downloads/" />

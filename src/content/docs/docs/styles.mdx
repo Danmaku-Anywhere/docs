@@ -1,0 +1,109 @@
+---
+title: 弹幕设置
+description: 调整弹幕的外观、速度和显示区域，屏蔽或合并弹幕。
+sources:
+  - packages/danmaku-anywhere/src/popup/pages/styles/StylesPage.tsx
+  - packages/danmaku-anywhere/src/content/controller/ui/floatingPanel/pages/StylesPage.tsx
+  - packages/danmaku-anywhere/src/common/components/DanmakuSettingsPageCore/**
+  - packages/danmaku-anywhere/src/common/options/danmakuOptions/**
+  - packages/danmaku-engine/src/collapse/**
+---
+
+import Shot from '../../../components/Shot.astro'
+import Ui from '../../../components/Ui.astro'
+
+在扩展弹窗或悬浮面板中打开 <Ui k="tabs.style" />，可以看到 <Ui k="stylePage.style" />、<Ui k="danmakuFilter.blockTab" /> 和 <Ui k="danmakuFilter.collapseTab" /> 三个选项卡。
+
+修改会自动保存，对所有网站生效。播放视频时，在悬浮面板中调整就能立即看到效果。
+
+<Shot name="styles" small alt="样式选项卡中的不透明度、字体大小、字体和自定义 CSS 开关" caption="在样式选项卡中调整弹幕外观。" />
+
+## 常见调整
+
+| 想要的效果 | 调整的选项 |
+| --- | --- |
+| 让弹幕不那么显眼 | 调低 <Ui k="stylePage.opacity" /> |
+| 放大或缩小文字 | 调整 <Ui k="stylePage.size" />。放大时也要适当调高 <Ui k="stylePage.trackHeight" />，以免上下两行挤在一起 |
+| 避开字幕或人物面部 | 缩小 <Ui k="stylePage.safeZone.y" /> 的范围 |
+| 减少画面中的弹幕 | 调低 <Ui k="stylePage.maxOnScreen" />、调高 <Ui k="stylePage.interval" />，或[合并重复弹幕](#合并重复弹幕) |
+| 让弹幕滚动得慢一些 | 调低 <Ui k="stylePage.speed" /> |
+| 避免弹幕重叠 | 将 <Ui k="stylePage.overlap" /> 设为 0 |
+| 让弹幕与画面同步 | [调整弹幕出现的时间](/docs/player/#对齐弹幕) |
+
+## 外观
+
+用 <Ui k="stylePage.opacity" /> 和 <Ui k="stylePage.size" /> 调整文字的不透明度和大小。<Ui k="stylePage.font" /> 列出当前电脑上已安装的字体。Firefox 和安卓浏览器中无法选择字体。
+
+要添加描边、发光等效果，可以开启 <Ui k="stylePage.useCustomCss" />，见[自定义 CSS](/docs/custom-css/)。
+
+## 速度与密度
+
+- <Ui k="stylePage.speed" /> 分为 5 档，依次为正常速度的 0.5、0.75、1、1.5 和 2 倍。第 3 档为正常速度。
+- <Ui k="stylePage.interval" /> 越小，弹幕越密集。间隔过短可能导致播放卡顿。
+- <Ui k="stylePage.maxOnScreen" /> 限制画面中同时显示的弹幕数量。超过上限的弹幕会被丢弃。
+- <Ui k="stylePage.overlap" /> 越高，允许重叠的部分越多。设为 0 时不允许重叠。
+- <Ui k="stylePage.distribution" /> 决定弹幕在显示区域内的排列方式。选择 <Ui k="stylePage.randomDistribution" /> 时，弹幕会分散在整个区域内。选择 <Ui k="stylePage.orderDistribution" /> 时，弹幕会从上到下依次排满各行。
+
+## 显示区域
+
+<Ui k="stylePage.safeZone.y" /> 决定视频画面中哪些位置可以显示弹幕。顶部为 0%，底部为 100%。默认范围是 0% 至 80%，为底部字幕留出空间。
+
+<Ui k="stylePage.trackHeight" /> 决定每行弹幕占用的高度。
+
+## 顶部和底部弹幕
+
+<Ui k="stylePage.specialDanmakuConfig.showTop" /> 默认开启，<Ui k="stylePage.specialDanmakuConfig.showBottom" /> 默认关闭。关闭其中一项后，对应的弹幕仍会显示，但会像普通弹幕一样滚动。
+
+## 屏蔽弹幕
+
+<Shot name="styles-block" small alt="屏蔽选项卡中共有四条规则，包括普通文本规则和正则表达式规则，下方是测试框" caption="添加规则后，可以在下方输入弹幕内容进行测试。" />
+
+在输入框中填入要屏蔽的内容，然后添加规则。已有规则可以编辑或删除。
+
+- 普通文本会屏蔽所有包含这段文字的弹幕。
+- 用两个斜杠括起来的内容会作为正则表达式处理。例如，`/^第一$/` 只屏蔽内容恰好为“第一”的弹幕。正则表达式区分大小写，不支持 `i` 等标志。
+
+在 <Ui k="danmakuFilter.testFilterPatterns" /> 中输入一条弹幕，可以查看它是否会被屏蔽。要查看实际被屏蔽的弹幕，打开悬浮面板中的 [<Ui k="tabs.danmaku" />](/docs/player/#弹幕列表)。
+
+## 合并重复弹幕
+
+<Shot name="styles-collapse" small alt="折叠选项卡中的去重和折叠开关均已开启" caption="去重和折叠可以分别设置。" />
+
+扩展默认开启两种合并方式：
+
+- <Ui k="danmakuFilter.dedupeModeTitle" /> 处理短时间内重复出现的弹幕。默认情况下，0.1 秒内出现两次的相同弹幕只显示一次。
+- <Ui k="danmakuFilter.patternModeTitle" /> 将画面中连续出现的相同或相似弹幕合并为一条，并标出数量，例如“哈哈哈 ×12”。默认连续出现至少 5 条时合并。
+
+如果希望每条弹幕都按原样显示，关闭这两个开关即可。
+
+你可以用以下选项调整折叠方式：
+
+| 选项 | 作用 |
+| --- | --- |
+| <Ui k="danmakuFilter.minCount" /> | 设置至少连续出现多少条弹幕才折叠 |
+| <Ui k="danmakuFilter.autoCollapse" /> | 即使没有对应规则，也会折叠内容完全相同的弹幕 |
+| <Ui k="danmakuFilter.liveCount" /> | 每出现一条弹幕，计数就增加 1。关闭后直接显示总数 |
+
+在 <Ui k="danmakuFilter.patternsHeader" /> 中，可以把不同写法的弹幕归到同一个标签下。内置规则包括“草”“哈哈哈”“逆天”以及只由问号、感叹号等标点组成的弹幕。添加规则时需要填写标签，折叠后的弹幕会显示这段文字。
+
+点击 <Ui k="danmakuFilter.resetPatternsButton" /> 会恢复内置规则，并移除你添加的规则。
+
+符合 <Ui k="danmakuFilter.whiteListHeader" /> 中规则的弹幕不会合并，但仍受屏蔽规则限制。
+
+## 选项与默认值
+
+| 选项 | 范围 | 默认值 |
+| --- | --- | --- |
+| <Ui k="stylePage.opacity" /> | 0% 至 100% | 70% |
+| <Ui k="stylePage.size" /> | 4 至 48 px | 25 px |
+| <Ui k="stylePage.speed" /> | 1 至 5 | 3 |
+| <Ui k="stylePage.offset" /> | 以毫秒为单位 | 0 |
+| <Ui k="stylePage.interval" /> | 100 至 1000 毫秒 | 200 毫秒 |
+| <Ui k="stylePage.safeZone.y" /> | 0% 至 100% | 0% 至 80% |
+| <Ui k="stylePage.trackHeight" /> | 12 至 60 | 32 |
+| <Ui k="stylePage.maxOnScreen" /> | 0 至 1000 | 500 |
+| <Ui k="stylePage.overlap" /> | 0% 至 400% | 100% |
+| <Ui k="stylePage.distribution" /> | <Ui k="stylePage.randomDistribution" /> / <Ui k="stylePage.orderDistribution" /> | <Ui k="stylePage.randomDistribution" /> |
+| <Ui k="danmakuFilter.timeWindow" /> | 0 至 2 秒 | 0.1 秒 |
+| <Ui k="danmakuFilter.maxDedupe" /> | 2 至 10 | 2 |
+| <Ui k="danmakuFilter.minCount" /> | 2 至 20 | 5 |

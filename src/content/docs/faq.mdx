@@ -1,36 +1,121 @@
 ---
 title: 常见问题
-description: 常见问题
+description: 排查弹幕显示和匹配问题，了解数据的去向。
+sources:
+  - packages/danmaku-anywhere/src/popup/components/MountAvailabilityBanner.tsx
+  - packages/danmaku-anywhere/src/content/common/fullscreenInteraction.ts
+  - packages/danmaku-anywhere/src/content/controller/ui/floatingButton/**
+  - packages/danmaku-anywhere/src/content/controller/danmaku/integration/hooks/**
+  - packages/danmaku-anywhere/src/common/options/mountConfig/isPermissive.ts
+  - packages/danmaku-anywhere/src/common/options/optionStores.ts
+  - packages/danmaku-anywhere/src/common/telemetry/**
+  - packages/danmaku-anywhere/src/background/services/matching/**
+  - packages/danmaku-anywhere/src/background/services/backup/**
+  - packages/danmaku-anywhere/src/background/services/debugFile/**
 ---
 
+import Clip from '../../components/Clip.astro'
+import Ui from '../../components/Ui.astro'
 import { Fab } from '../../components/Fab'
 
-此页面没有说明或者无法解决的问题，请[联系作者](#contact)
+## 看不到悬浮按钮
 
-## 更新后用不了
+1. 移动鼠标或触摸屏幕。3 秒内没有操作时，悬浮按钮会自动隐藏。
+2. 在播放页打开扩展弹窗，查看顶部的提示。
+   - 如果看到 <Ui k="mountPage.alert.siteNotEnabled" />、<Ui k="mountPage.alert.siteDisabled" /> 或 <Ui k="mountPage.alert.extensionDisabled" />，点击 <Ui k="mountPage.alert.enable" />。
+   - 如果看到以下提示，请刷新页面：<Ui k="mountPage.alert.pageNotConnected" />
+   - 如果顶部没有提示，可能是因为你之前关闭了提示。关闭后，提示在浏览器重启前不会再显示。请在 <Ui k="tabs.config" /> 中找到当前网站，检查是否已启用该网站的装填配置。
+3. 打开 <Ui k="optionsPage.name" /> → <Ui k="optionsPage.pages.advanced" />，检查 <Ui k="optionsPage.showFloatingButton" /> 是否开启。
+4. 打开浏览器的扩展管理页面，检查扩展是否可以访问当前网站。
+5. 如果网址带有端口号（例如自建媒体服务器的网址），请检查装填配置中的网址模式是否写明了端口号。如果你使用 Firefox，请先等页面加载完成。此时如果仍未出现悬浮按钮，你可以在同一份配置中再添加一个省略端口号的网址模式，见[端口号](/docs/mount-profile/#端口号)。
+6. 如果只有全屏时看不到按钮，见[全屏时无法操作](#全屏时无法操作)。
 
-1. 前往浏览器的扩展管理页面，重新加载或禁用再启用扩展。下图以Edge为例
-   <img src='/manage-toggle-extension.webp' height='60px'/>
-2. 如果问题还存在，前往装填配置页，禁用再启用存在问题的配置
+## 有悬浮按钮，但没有弹幕
 
-## 网页中看不到<Fab />按钮
+先看悬浮按钮的颜色。
 
-我已经通过右键菜单或者装填配置为当前网站添加了配置，但是在网页中看不到<Fab />按钮
+粉色的 <Fab /> 按钮表示还没有装填弹幕。打开悬浮面板，在 <Ui k="tabs.search" /> 中搜索番剧并点击剧集。如果你在扩展弹窗中搜索，点击剧集只会下载弹幕。下载后还要在 <Ui k="tabs.mount" /> 中点击剧集来装填。
 
-1. 检查浏览器版本是否为最新版
-2. 检查已经为网站添加了装填配置并且配置已启用。可以在**扩展弹窗 - 装填配置**中查看
+绿色的 <Fab mounted /> 按钮表示弹幕已装填。请依次检查以下几项：
 
-## 使用AI功能时提示“装填配置过于宽松”
+1. 右键点击悬浮按钮。如果看到 <Ui k="danmaku.enable" />，说明弹幕已隐藏。点击它恢复显示，默认快捷键是 `Shift+B`。
+2. 打开悬浮面板的 <Ui k="tabs.danmaku" />，确认当前播放时间附近有弹幕，且没有标记为 <Ui k="danmaku.disposition.blocked" />。
+3. 在 <Ui k="tabs.style" /> 中检查 <Ui k="stylePage.opacity" />、<Ui k="stylePage.safeZone.y" /> 和 <Ui k="stylePage.offset" />。
+4. 如果页面上有多个视频，先播放你要看的视频。弹幕可能显示在另一个视频上。如果扩展仍未选中正确的视频，请在[装填配置](/docs/mount-profile/)中指定 <Ui k="configPage.editor.mediaQuery" />。
 
-1. 点击<Fab />打开悬浮面板，悬浮面板的左上角会显示当前使用的装填配置
-2. 前往**装填配置**页找到并删除此配置
-3. 按照[首次使用](/getting-started/#first-time)的步骤，重新为网站添加装填配置
-4. 重新关联AI匹配规则
+## 匹配到错误的番剧或剧集
 
-关于为什么会出现这个提示，见[AI匹配注意事项](/docs/integration-policy#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
+- 如果匹配的番剧有误，在悬浮面板的 <Ui k="tabs.search" /> 中搜索并选择正确的番剧，出现标题映射对话框时点击 <Ui k="common.confirm" />。只有扩展在 AI 或 XPath 模式下识别出当前视频后，才会出现这个对话框。扩展会保存这条标题映射，下次匹配时直接使用。已保存的标题映射可以在 <Ui k="tabs.titleMapping" /> 中修改或删除。
+- 如果匹配的集数有误，打开悬浮面板的 <Ui k="tabs.integration" />，查看 <Ui k="integration.steps.mediaInfo" /> 中识别到的集数。如果识别有误，用 [XPath 规则](/docs/xpath-rules/)指定页面上集数的位置。
+- 如果只需修正当前剧集的匹配结果，在悬浮面板的 <Ui k="tabs.search" /> 中手动选择剧集即可。切换到下一集时，扩展仍会自动匹配。从 <Ui k="tabs.mount" /> 装填弹幕才会关闭面板顶部的 <Ui k="integration.autoMode" />。之后换集时，扩展不再自动匹配，直到你重新开启这个开关或刷新页面。
+- 如果自动搜索找不到番剧，可以[调整弹幕源顺序](/docs/danmaku/)。自动搜索只使用 <Ui k="tabs.providers" /> 列表中第一个已启用且支持搜索的弹幕源。
 
-<a id="contact"></a>
+## 弹幕与画面对不上
+
+1. 移动鼠标，画面左侧会出现时间偏移控件。左右拖动数值，直到弹幕与画面对齐。正值让弹幕延后，负值让弹幕提前。双击数值可以重置偏移。
+
+   <Clip name="clip-offset" alt="左右拖动画面左侧的时间偏移数值，弹幕随之前后移动。" />
+
+2. 如果切换视频后弹幕与画面不同步，先重置时间偏移量。时间偏移量对所有视频生效，并会一直保留。
+3. 如果一集拆成了几段视频，点击控件上的 ⋮ 按钮，选择 <Ui k="densityPlot.segmentOn" />。
+
+见[播放与时间轴](/docs/player/)。
+
+## AI 无法使用
+
+1. 如果看到 <Ui k="integration.alert.aiDisabledTooPermissive" />，打开扩展弹窗的 <Ui k="tabs.config" />，编辑当前配置，把网址模式改为只匹配播放页，例如 `https://video.example.com/watch/*`。无需删除配置。出现提示的原因见[网址模式](/docs/mount-profile/#网址模式)。
+2. 如果没有提示，也没有弹幕，打开悬浮面板的 <Ui k="tabs.integration" />，查看自动匹配停在哪一步。如果 AI 判断当前页面不对应某一部具体的番剧，扩展就不会查找弹幕。
+3. 如果使用自己添加的 AI源，在 <Ui k="tabs.aiProviders" /> 中编辑该 AI源，点击 <Ui k="ai.testConnection" />。见 [AI源](/docs/ai-sources/)。
+4. 如果 AI 在某个网站上识别不稳定，可以改用 [XPath 规则](/docs/xpath-rules/)。
+
+## 全屏时无法操作
+
+全屏时弹幕仍会显示，但悬浮按钮和悬浮面板可能无法操作。
+
+1. 打开 <Ui k="optionsPage.name" /> → <Ui k="optionsPage.pages.advanced" />，检查 <Ui k="optionsPage.enableFullscreenInteraction" /> 是否开启。
+2. 如果开启后仍无法操作，请在进入全屏前完成设置。有些网站只让视频本身或内嵌播放器进入全屏模式，此时浏览器不允许操作其他控件。
+
+## 更新后无法使用
+
+1. 刷新已打开的播放页。
+2. 如果页面上出现红色按钮，请点击按钮，在打开的窗口中重试。原有设置不会丢失。按钮的提示为：<Ui k="optionsUpgrade.openToRetry" />
+3. 在浏览器的扩展管理页面禁用扩展，然后重新启用。
+4. 重启浏览器。
+
+不要卸载后重新安装扩展。卸载会删除弹幕库，没有同步或备份的设置也会丢失。
+
+## 隐私：哪些数据会发送出去
+
+### 使用数据
+
+扩展默认使用 Microsoft Clarity 收集使用数据。记录范围包括扩展弹窗和启用了扩展的网页，内容如下：
+
+- 网址、页面上的文字，以及你在页面上的点击和滚动。网页输入框中填写的内容会被遮盖。
+- 在扩展中搜索的关键词、粘贴的视频链接、下载的剧集和识别到的番剧信息。
+- 你在扩展弹窗中打开编辑的装填配置，以及识别番剧时使用的 XPath 规则。
+- 此安装的 <Ui k="aboutPage.clientId" />。
+
+要停止发送使用数据，请点击扩展弹窗右上角的设置图标，进入 <Ui k="optionsPage.pages.advanced" />，关闭 <Ui k="optionsPage.enableAnalytics" />。然后刷新已打开的播放页，重新打开扩展弹窗，使设置生效。
+
+### 其他数据
+
+| 什么时候 | 发送什么 | 发送到哪里 |
+| --- | --- | --- |
+| 使用内置的弹弹play 搜索和下载 | 搜索关键词、剧集编号 | 本项目的服务器，再由该服务器转发给弹弹play |
+| 使用其他弹幕源 | 搜索关键词、剧集编号 | 该弹幕源的服务器 |
+| 使用内置 AI | 页面标题、各级标题和页面描述信息，最多 4000 个字符 | 本项目的服务器 |
+| 使用自己添加的 AI源 | 页面标题、各级标题和页面描述信息，最多 4000 个字符 | 你填写的地址 |
+| 检查弹幕源目录更新 | 目录请求 | 本项目的服务器 |
+| 登录并创建云备份 | 全部设置，包括弹幕源和 AI源中填写的密钥，不包括弹幕 | 本项目的服务器 |
+| 点击 <Ui k="optionsPage.uploadDebugData" /> | 日志、设置、弹幕源（包括其中填写的密钥）、装填配置和 XPath 规则，不包括 AI源 | 本项目的服务器 |
+
+使用内置 AI、云备份或提交调试数据时，请求中还会包含扩展版本和 <Ui k="aboutPage.clientId" />。
+
+弹幕库、搜索历史和标题映射只保存在本机。设置保存在浏览器的同步存储中。开启浏览器同步后，设置会随浏览器账号同步到其他设备，包括弹幕源和 AI源中填写的密钥。XPath 规则和命名规则不同步。
+
 ## 问题反馈
 
-- [Github Issues](https://github.com/Danmaku-Anywhere/danmaku-anywhere/issues)
-- QQ 群：531237584
+- 在 [GitHub Issues](https://github.com/Danmaku-Anywhere/danmaku-anywhere/issues) 提交问题。
+- 加入 QQ 群 531237584 反馈问题。
+
+反馈时请说明你使用的浏览器、扩展版本和出现问题的网站。打开 <Ui k="optionsPage.name" /> → <Ui k="optionsPage.pages.help" />，可以查看扩展版本和 <Ui k="aboutPage.clientId" />。

@@ -13,7 +13,9 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "sync-changelog": "node scripts/sync-changelog.ts Danmaku-Anywhere/danmaku-anywhere src/content/docs/change-log.mdx"
+    "sync-changelog": "node scripts/sync-changelog.ts Danmaku-Anywhere/danmaku-anywhere src/content/docs/change-log.mdx",
+    "sync-app": "node scripts/sync-app.ts",
+    "shots": "node scripts/shots/run.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -32,5 +34,8 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
-  "packageManager": "pnpm@10.34.9"
+  "packageManager": "pnpm@10.34.9",
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
 }

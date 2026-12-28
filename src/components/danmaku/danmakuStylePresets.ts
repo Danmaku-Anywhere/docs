@@ -127,4 +127,17 @@ export const DANMAKU_STYLE_PRESETS = [
   --gradient-end: #ff4400ff !important;
 }`,
   },
+  {
+    name: 'Collapsed',
+    label: '折叠弹幕',
+    css: `.dan-collapsed {
+  background-color: rgba(177, 66, 103, 0.85);
+  border-color: transparent;
+}
+
+.dan-collapsed__count {
+  color: #ffe08a;
+  -webkit-text-fill-color: #ffe08a;
+}`,
+  },
 ]

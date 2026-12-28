@@ -1,0 +1,90 @@
+---
+title: 搜索与下载弹幕
+description: 按番剧标题或视频链接查找弹幕，下载后装填到视频上。
+sources:
+  - packages/danmaku-anywhere/src/popup/pages/search/**
+  - packages/danmaku-anywhere/src/content/controller/ui/floatingPanel/pages/search/**
+  - packages/danmaku-anywhere/src/common/components/SearchPageCore/**
+  - packages/danmaku-anywhere/src/common/components/EpisodeList/**
+  - packages/danmaku-anywhere/src/common/bookmark/components/BookmarkToggleButton.tsx
+---
+
+import { Steps } from "@astrojs/starlight/components"
+import Ui from "../../../components/Ui.astro"
+import Shot from "../../../components/Shot.astro"
+import Clip from "../../../components/Clip.astro"
+import { Fab } from "../../../components/Fab"
+
+在播放页搜索弹幕前，先为当前网站启用扩展。操作方法见[快速上手](/getting-started/)。
+
+## 在视频页面搜索并装填
+
+<Steps>
+
+1. 在播放页点击悬浮按钮 <Fab />，打开悬浮面板。
+
+2. 切换到 <Ui k="tabs.search" />，输入番剧标题，点击 <Ui k="searchPage.search" />。
+
+3. 在搜索结果中找到要看的番剧，点击对应的季。
+
+4. 点击正在播放的剧集。弹幕会立即下载并装填，悬浮按钮变为绿色 <Fab mounted />。
+
+</Steps>
+
+<Clip name="clip-search" alt="在悬浮面板中搜索番剧，选择季和剧集后，弹幕出现在视频上" />
+
+如果出现 <Ui k="searchPage.titleMapping" /> 对话框，点击确认后，扩展会保存播放页标题与所选番剧的对应关系，供后续自动匹配时使用。见[自动化](/docs/integration-policy/)。
+
+## 在扩展弹窗中搜索
+
+点击浏览器工具栏中的扩展图标，切换到 <Ui k="tabs.search" />，按上面的步骤搜索。点击剧集只会下载弹幕。可以用这种方式提前下载，观看时再从[弹幕库](/docs/library/)装填。
+
+<Shot name="season" alt="一季共 7 集，前 5 集显示绿色对勾和弹幕条数，后 2 集显示下载图标。上方有剧集筛选框和关注按钮" small />
+
+| 操作 | 悬浮面板 | 扩展弹窗 |
+| --- | --- | --- |
+| 点击剧集 | 下载并装填 | 仅下载 |
+| 粘贴视频链接后获取弹幕 | 下载并装填 | 仅下载 |
+
+关闭扩展弹窗后，搜索关键词和选中的弹幕源会保留约 2 分钟。
+
+## 换一个弹幕源搜索
+
+每次只搜索当前选中的弹幕源。启用了两个或更多弹幕源时，搜索后会在搜索框下方显示弹幕源按钮。点击其他弹幕源，即可用相同的关键词搜索。
+
+搜索页默认选中列表中第一个已启用且支持搜索的弹幕源。调整顺序的方法见[弹幕源](/docs/danmaku/#启用停用和排序)。
+
+## 粘贴视频链接
+
+<Steps>
+
+1. 将播放页的地址粘贴到搜索框中。搜索按钮会变为 <Ui k="searchPage.parse.parse" />。
+
+2. 点击 <Ui k="searchPage.parse.parse" />，核对卡片中的番剧标题和剧集。
+
+3. 点击 <Ui k="searchPage.parse.import" />。
+
+</Steps>
+
+只有部分弹幕源支持解析链接，且每个弹幕源只能解析对应视频网站的链接。如果出现 <Ui k="searchPage.parse.noSource" />，请改用番剧标题搜索。
+
+## 关注番剧
+
+在对应季的页面点击 <Ui k="bookmark.add" />。弹幕库会列出该番剧的全部剧集，包括尚未下载的剧集。每集播放过半时，扩展会提前下载下一集的弹幕。具体条件见[预加载下一集](/docs/library/#预加载下一集)。
+
+## 更新已下载的弹幕
+
+再次点击已下载的剧集，即可重新获取弹幕。在悬浮面板中，重新获取后还会装填弹幕。
+
+如果这次获取的弹幕比已保存的少，扩展会保留原有弹幕。
+
+## 找不到结果时
+
+- **换关键词**。缩短番剧标题，或尝试用其他译名搜索。如果习惯输入繁体中文标题，可以点击搜索页右上角的齿轮按钮，开启将搜索关键词转换为简体中文的功能。此选项默认关闭。
+- **换弹幕源**。切换到其他弹幕源，或[导入更多弹幕源](/docs/danmaku/#导入弹幕源)。
+- **提示 <Ui k="searchPage.error.noProviders" />** 至少启用一个弹幕源后再搜索。
+- **无法连接弹幕源**。检查网络连接和代理设置。所在地区也可能影响连接。
+- **提示 <Ui k="searchPage.noEpisodes" />**。当前弹幕源没有这部作品的剧集，作品可能已下架。请换一个弹幕源。
+- **所有弹幕源都找不到**。可以[导入本地弹幕](/docs/library/#导入本地弹幕)。
+
+请避免在短时间内大量下载弹幕。弹幕源可能会限制你的 IP 地址。

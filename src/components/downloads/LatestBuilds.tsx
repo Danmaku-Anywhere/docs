@@ -116,11 +116,11 @@ const getBuildInfo = (name: string, tag: string): BuildInfo => {
 
 const LatestReleaseHero = ({ release }: { release: Release }) => {
   return (
-    <div className="daisy-card bg-base-100 shadow-xl border border-primary/20">
+    <div className="daisy-card border border-gray-300 dark:border-gray-700">
       <div className="daisy-card-body p-6">
         <h3 className="daisy-card-title text-2xl mb-2">
-          最新版本: {release.name || release.tag_name}
-          <div className="daisy-badge daisy-badge-primary daisy-badge-outline ml-2">
+          最新版本：{release.name || release.tag_name}
+          <div className="ml-2 rounded-full border border-current px-2 text-sm font-normal text-accent-600 dark:text-accent-300">
             最新
           </div>
         </h3>
@@ -130,7 +130,7 @@ const LatestReleaseHero = ({ release }: { release: Release }) => {
           <a
             href={release.html_url}
             target="_blank"
-            className="daisy-link daisy-link-hover"
+            className="text-accent-600 dark:text-accent-300"
             rel="noopener"
           >
             更新日志
@@ -177,7 +177,7 @@ const ReleaseBadge = ({ buildInfo }: { buildInfo: BuildInfo }) => {
 
 const HistoryTable = ({ releases }: { releases: Release[] }) => {
   return (
-    <div className="overflow-x-auto bg-base-100 border border-primary/20 rounded-lg">
+    <div className="overflow-x-auto rounded-lg border border-gray-300 dark:border-gray-700">
       <table className="daisy-table w-full">
         <thead>
           <tr>

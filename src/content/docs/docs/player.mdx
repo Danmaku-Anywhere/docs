@@ -1,0 +1,186 @@
+---
+title: 播放与时间轴
+description: 使用悬浮按钮和悬浮面板，调整弹幕与画面的同步，了解分段模式和画中画的用法。
+sources:
+  - packages/danmaku-anywhere/src/content/controller/ui/floatingButton/**
+  - packages/danmaku-anywhere/src/content/controller/ui/floatingPanel/components/**
+  - packages/danmaku-anywhere/src/content/controller/ui/floatingPanel/pages/CommentsPage.tsx
+  - packages/danmaku-anywhere/src/content/controller/ui/router/routes.tsx
+  - packages/danmaku-anywhere/src/content/controller/common/hooks/useDanmakuActions.tsx
+  - packages/danmaku-anywhere/src/content/controller/danmaku/segment/**
+  - packages/danmaku-anywhere/src/content/player/densityPlot/**
+  - packages/danmaku-anywhere/src/content/player/segment/**
+  - packages/danmaku-anywhere/src/content/player/videoSkip/**
+  - packages/danmaku-anywhere/src/content/player/infoPanel/**
+  - packages/danmaku-anywhere/src/content/player/occlusion/**
+  - packages/danmaku-anywhere/src/content/player/pipUtils.tsx
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components'
+import Clip from '../../../components/Clip.astro'
+import { Fab } from '../../../components/Fab'
+import Shot from '../../../components/Shot.astro'
+import Ui from '../../../components/Ui.astro'
+
+装填弹幕后，你可以在网页和视频画面上控制弹幕的显示和播放时间。如何查找和装填弹幕，见[快速上手](/getting-started/)和[弹幕库](/docs/library/)。
+
+## 悬浮按钮
+
+在已启用[装填配置](/docs/mount-profile/)的网站上，悬浮按钮默认出现在页面左下角。点击按钮可以打开或关闭悬浮面板。你可以拖动按钮，扩展会分别记住它在各个网站上的位置。
+
+按钮的颜色表示装填状态：
+
+- <Fab /> 粉色表示尚未装填弹幕。
+- <Fab mounted /> 绿色表示已装填弹幕。
+
+如果按钮上有一个橙色小点，说明当前网站使用 XPath 模式，但还没有设置 [XPath 规则](/docs/xpath-rules/)。
+
+如果 3 秒内没有操作，按钮会逐渐隐去。移动鼠标或触摸屏幕，按钮就会重新出现。
+
+右键点击悬浮按钮，可以选择 <Ui k="danmaku.refresh" />、<Ui k="danmaku.unmount" />、<Ui k="danmaku.disable" /> 或 <Ui k="common.pip" />。菜单中会显示各项操作的[快捷键](/docs/settings/#快捷键)。
+
+隐藏弹幕后，弹幕仍处于装填状态。此时菜单中的对应选项会变为 <Ui k="danmaku.enable" />。
+
+<Shot name="fab" alt="播放页左下角的绿色悬浮按钮及其右键菜单" caption="右键菜单列出了刷新弹幕、卸载弹幕、隐藏弹幕和画中画的快捷键。" />
+
+如果找不到悬浮按钮，见[看不到悬浮按钮](/faq/#看不到悬浮按钮)。
+
+## 悬浮面板
+
+点击悬浮按钮后，面板会在按钮旁打开。
+
+<Shot name="panel" alt="播放页上打开的悬浮面板，当前选中弹幕列表" caption="弹幕列表中共有 252 条弹幕，每条弹幕旁都标有出现时间。" />
+
+| 选项卡 | 用途 |
+| --- | --- |
+| <Ui k="tabs.mount" /> | 装填[弹幕库](/docs/library/)中已下载的弹幕 |
+| <Ui k="tabs.search" /> | [查找和下载弹幕](/docs/search/) |
+| <Ui k="tabs.danmaku" /> | 查看当前装填的弹幕 |
+| <Ui k="tabs.style" /> | 调整[弹幕外观、屏蔽和折叠规则](/docs/styles/) |
+| <Ui k="tabs.integration" /> | 设置当前网站的[自动化方式](/docs/integration-policy/) |
+| <Ui k="tabs.titleMapping" /> | 查看网页标题对应的番剧 |
+
+如果自动匹配找到同一部番剧的多个季，面板会打开 <Ui k="tabs.selector" /> 选项卡，供你选择。
+
+面板顶部显示当前装填配置的名称。关闭旁边的 <Ui k="integration.autoMode" /> 可以暂时停用自动化，刷新页面后会恢复到已保存的设置。如果装填配置使用手动模式，顶部会改为显示已装填的剧集标题。
+
+点击面板外的区域可以关闭面板。要让面板保持打开，点击顶部的锁形按钮。在较窄的屏幕上，面板会从底部展开，没有锁形按钮。
+
+### 弹幕列表
+
+你可以按时间或内容排序，也可以输入文字筛选弹幕。点击时间，视频会跳到对应位置。将鼠标移到某条弹幕上，会出现复制按钮。
+
+列表中的标记会显示屏蔽和折叠规则的处理结果，例如 <Ui k="danmaku.disposition.blocked" />、<Ui k="danmaku.disposition.duplicate" /> 和 <Ui k="danmaku.disposition.whitelist" />。你可以据此检查[弹幕规则](/docs/styles/)是否生效。
+
+## 对齐弹幕
+
+如果弹幕与画面不同步，可以用视频左侧的时间偏移控件调整。偏移量为 0 时，控件显示 <Ui k="densityPlot.chipSync" />，否则显示当前偏移量，例如 `+2.5s`。
+
+<Clip name="clip-offset" alt="左右拖动时间偏移控件上的数值，画面中的弹幕随之移动" caption="拖动数值时，可以直接对照画面调整弹幕出现的时间。" />
+
+<Steps>
+
+1. 将鼠标移到视频上，调出时间偏移控件。
+2. 按住数值左右拖动。正值让弹幕延后，负值让弹幕提前。
+3. 需要微调时，按住 Alt 键拖动。Mac 上使用 Option 键。
+4. 松开鼠标，保存偏移量。
+
+</Steps>
+
+双击数值可以将偏移量重置为 0。
+
+<Aside type="caution">
+
+时间偏移对所有网站生效，之后播放的视频也会沿用这个值。切换到无需调整的视频时，请将偏移量重置为 0。
+
+</Aside>
+
+### 用对齐视图对照曲线
+
+点击时间偏移控件上的 ⋮ 按钮，选择 <Ui k="densityPlot.menuOpenStrip" />。在触摸屏上，轻点数值即可打开。
+
+<Shot name="align" alt="横跨视频画面的对齐视图，粉色曲线表示弹幕密度，白色竖线标出当前播放位置" caption="对齐视图默认显示 20 秒的曲线。左侧是缩放按钮，右侧是偏移量和完成按钮。" />
+
+曲线越高，对应时刻的弹幕越多。你可以在容易引起集中讨论的地方暂停视频，例如笑点出现或片头开始时。拖动曲线，让波峰对准表示当前播放位置的竖线。
+
+- 点击 `+` 或 `-` 可以缩放，显示范围最小为 5 秒，最大为 <Ui k="densityPlot.stripWholeVideo" />。
+- 每按一次 ← 或 →，偏移量调整 0.1 秒。按住 Shift 再按方向键，每次调整 1 秒。
+- 点击 <Ui k="densityPlot.stripDone" /> 或按 Esc 键关闭视图。
+
+如果已知准确的偏移量，可以打开 <Ui k="tabs.style" />，双击 <Ui k="stylePage.offset" /> 的数值，以毫秒为单位输入。
+
+### 移动或隐藏时间偏移控件
+
+拖动控件左侧的点状手柄可以移动控件，松开后会吸附到视频左侧或右侧边缘。扩展会分别记住它在各个网站上的位置。
+
+点击 ⋮ 按钮，可以选择 <Ui k="densityPlot.menuReset" />、<Ui k="densityPlot.menuResetPosition" /> 或 <Ui k="densityPlot.menuHide" />。
+
+<Shot name="offset-menu" alt="时间偏移控件显示 +2.5s，旁边的菜单已展开" caption="菜单中可以打开对齐视图、重置偏移或位置、开启分段模式，也可以隐藏控件。" />
+
+如果看不到控件，请检查以下几项：
+
+- 当前视频已装填弹幕。
+- [<Ui k="optionsPage.pages.player" />](/docs/settings/#播放器设置) 中的 <Ui k="optionsPage.player.showDanmakuTimeline" /> 和 <Ui k="optionsPage.player.showOffsetChip" /> 都已开启。
+- 播放器宽度至少为 360 px，高度至少为 240 px。
+
+## 一集分成多段视频
+
+有些网站会把一集拆成多段视频，而弹幕文件包含一整集的弹幕。这样从第二段开始，每段视频都会从头播放弹幕。开启分段模式后，弹幕就能接着上一段播放。
+
+<Clip name="clip-segment" alt="第一段视频结束后开始播放第二段，控件从段 0:00 变为段 2:00" caption="第一段视频时长为 2 分钟，所以第二段从整集的 2:00 处继续播放弹幕。" />
+
+<Steps>
+
+1. 播放第一段视频时，点击时间偏移控件上的 ⋮ 按钮，选择 <Ui k="densityPlot.segmentOn" />。控件会显示当前视频在整集中的起始时间。
+2. 将这一段播放到结尾。下一段开始时，弹幕会自动接着播放。
+3. 如果你从中间某一段开始观看，或者起始时间有误，拖动控件上的数值，设置这一段的起始时间。
+
+</Steps>
+
+如果每段开头都会重复上一段末尾的几秒钟，可以在菜单中设置 <Ui k="densityPlot.segmentOverlap" />，范围为 0 至 30 秒。
+
+只有播放到结尾的视频才会计入累计时长。短于 60 秒的视频会被视为广告，不计入累计时长。开始新的一集时，累计时长归零。
+
+分段模式只在当前标签页的当前网站上生效，刷新页面后仍会保留。开启期间，扩展会暂时忽略已保存的时间偏移量。要退出分段模式，在同一菜单中选择 <Ui k="densityPlot.segmentOff" />。
+
+## 弹幕密度图
+
+<Shot name="density" alt="视频画面底部边缘有一条浅色曲线" caption="曲线较高的地方，弹幕比较集中。" />
+
+视频底部的曲线表示各个时刻的弹幕数量。移动鼠标时曲线会出现，停止操作后会自动隐藏。点击曲线无法跳转播放位置。
+
+关闭 <Ui k="optionsPage.player.showDanmakuTimeline" /> 会同时隐藏密度图和时间偏移控件。
+
+## 跳过按钮
+
+<Shot name="skip-button" alt="视频左下角显示空降至 01:50 按钮，旁边有关闭符号" caption="点击空降至 01:50，可以直接跳到视频的 1 分 50 秒处。" />
+
+如果弹幕中有人写了“空降 1:30”或“跳伞 1:30”之类的提示，从这条弹幕出现时起，直到视频播放至 1:30，视频左下角会出现 <Ui k="skipButton.skipTo" values={{ time: '01:30' }} /> 按钮。点击按钮跳转，点击 × 关闭。
+
+跳转时间来自观众发送的弹幕，可能有偏差。扩展不会自动识别片头或片尾，没有这类弹幕时也不会显示按钮。
+
+你可以关闭 <Ui k="optionsPage.player.showSkipButton" /> 来停用这项功能。
+
+## 信息面板
+
+信息面板默认关闭。要显示面板，在 <Ui k="optionsPage.pages.player" /> 中开启 <Ui k="optionsPage.infoPanel.enabled" />。
+
+<Shot name="info-panel" alt="视频左上角的信息卡片显示已装填、番剧名、剧集、252 条弹幕及来源" caption="可以在信息面板中核对自动匹配到的番剧和剧集。" />
+
+匹配到番剧后，面板会显示番剧名和剧集。将鼠标移到面板上，还可以查看匹配状态、弹幕数量和来源。面板首次出现时会停留 3 秒，之后移动鼠标就会重新出现。
+
+你可以拖动面板调整位置。将鼠标移到面板上，点击右上角的箭头，面板就会收起为左侧边缘的小标签。点击标签即可展开。播放器较小时，信息面板不会显示。
+
+## 画中画
+
+右键点击悬浮按钮，选择 <Ui k="common.pip" />，或按 Shift + P。视频和弹幕会一起移到置顶的小窗口中。关闭小窗口即可回到原页面。
+
+画中画是实验性功能，仅在支持此类窗口的浏览器中可用。
+
+## 在人物后方显示弹幕
+
+这项实验性功能会隐藏弹幕中与人物重叠的部分，让人物保持清晰可见。功能默认关闭，仅适用于真人视频。内置模型不适用于动画，Firefox 也不支持这项功能。
+
+要开启此功能，打开 <Ui k="tabs.style" />，在 <Ui k="stylePage.style" /> 选项卡底部开启 <Ui k="stylePage.occlusion" />。
+
+识别人物会额外占用 CPU 和 GPU 资源。如果播放卡顿，可以调低 <Ui k="stylePage.occlusionQuality" />。播放受 DRM 保护的视频或某些从其他网站加载的视频时，扩展无法读取画面，会自动停用这项功能。

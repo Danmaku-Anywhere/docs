@@ -10,6 +10,10 @@ interface MockDanmakuProps {
     end: string
     stroke?: boolean
   }
+  collapse?: {
+    label: string
+    count: number
+  }
   style?: CSSProperties
 }
 
@@ -44,12 +48,19 @@ function getGradientModuleClass(gradient: MockDanmakuProps['gradient']) {
   return stroke ? styles.daDanmakuGradientStroke : styles.daDanmakuGradient
 }
 
+function getCollapseClass(collapse: MockDanmakuProps['collapse']) {
+  if (!collapse) return ''
+
+  return `dan-collapsed dan-collapsed--${collapse.label} ${styles.danCollapsed}`
+}
+
 // same as the real DanmakuComponent
 export const MockDanmaku = ({
   text,
   mode,
   color,
   gradient,
+  collapse,
   style = {},
 }: MockDanmakuProps) => {
   return (
@@ -62,10 +73,16 @@ export const MockDanmaku = ({
           ...style,
         } as CSSProperties
       }
-      className={`da-danmaku da-danmaku-${mode} da-danmaku-text-shadow ${styles.daDanmaku} ${styles.daDanmakuTextShadow} ${getGradientClass(gradient)} ${getGradientModuleClass(gradient)}`}
+      className={`da-danmaku da-danmaku-${mode} da-danmaku-text-shadow ${styles.daDanmaku} ${styles.daDanmakuTextShadow} ${getGradientClass(gradient)} ${getGradientModuleClass(gradient)} ${getCollapseClass(collapse)}`}
       data-text={text}
+      data-collapse-label={collapse?.label}
     >
-      {text}
+      {collapse ? collapse.label : text}
+      {collapse && (
+        <span className={`dan-collapsed__count ${styles.danCollapsedCount}`}>
+          ×{collapse.count}
+        </span>
+      )}
     </div>
   )
 }

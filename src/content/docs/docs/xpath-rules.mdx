@@ -1,0 +1,132 @@
+---
+title: XPath 规则
+description: 用 XPath 指定番剧名称、季数和集数在播放页上的位置，必要时用正则表达式提取文字。
+sources:
+  - packages/danmaku-anywhere/src/content/controller/ui/floatingPanel/pages/integrationPolicy/editor/IntegrationEditor.tsx
+  - packages/danmaku-anywhere/src/content/controller/ui/floatingPanel/pages/integrationPolicy/editor/components/**
+  - packages/danmaku-anywhere/src/popup/pages/integrationPolicy/**
+  - packages/danmaku-anywhere/src/content/controller/danmaku/integration/xPathPolicyOps/**
+  - packages/danmaku-anywhere/src/content/controller/danmaku/integration/observers/XPathIntegrationObserver.ts
+  - packages/danmaku-anywhere/src/common/options/integrationPolicyStore/**
+  - packages/integration-policy/src/**
+  - packages/media-title/src/**
+---
+
+import { Steps } from '@astrojs/starlight/components'
+import FixedTable from '../../../components/FixedTable.astro'
+import Shot from '../../../components/Shot.astro'
+import Ui from '../../../components/Ui.astro'
+
+每个网站使用一套 XPath 规则，指定扩展从页面上的哪些位置读取番剧名称、季数和集数。你也可以按需使用正则表达式。
+
+开始前，请先[为网站启用扩展](/docs/mount-profile/)，并选择 <Ui k="integration.mode.xpath.label" /> 模式。如果有人分享了这个网站的规则，直接[导入分享码](/docs/mount-profile/#分享码)即可，无需继续设置。
+
+## 先看标题里有什么
+
+如果页面标题中已包含番剧名称和集数，通常只需设置 <Ui k="integrationPolicyPage.editor.videoTitle" /> 这一条规则。扩展能从标题中识别以下写法：
+
+<FixedTable first="5.5rem">
+
+| 内容 | 能识别的写法 |
+| --- | --- |
+| 季 | `第2季`、`第二季`、`S2`、`Season 2` |
+| 集 | `第3集`、`第三话`、`E3`、`Ep 3`、`Episode 3` |
+| 季和集 | `S02E03`、`S2E3` |
+| 文件名 | `示例.S02E03.1080p.mkv`、`[字幕组] 示例 - 03 [1080p].mp4` |
+
+</FixedTable>
+
+扩展无法识别 `第3話`、`第3回` 和中间没有空格的 `EP12`，也无法把番剧名称后单独出现的数字识别为集数。这些情况需要另写规则。
+
+如果未识别出季数，扩展在匹配时会忽略季数。如果未识别出集数，则按第 1 集处理。
+
+## 选择元素
+
+下面用一个虚构的播放页举例。番剧名称、季数和集数分别在三个元素中。
+
+```html
+<div class="watch-info">
+  <h1 class="show-name">夏日渡口</h1>
+  <p>
+    <span class="season">第 2 季</span>
+    <span class="episode">正在播放 3 / 12</span>
+  </p>
+</div>
+```
+
+<Steps>
+
+1. 在播放页打开悬浮面板，切换到 <Ui k="tabs.integration" />，选择 <Ui k="integration.mode.xpath.label" />。如果尚未设置规则，点击 <Ui k="integration.createConfig" />。如果已有规则，点击 <Ui k="integration.editConfig" />。
+
+2. 在 <Ui k="integrationPolicyPage.editor.videoTitle" /> 下点击 <Ui k="integrationPolicyPage.editor.pickElement" />。面板会暂时隐藏。把指针移到页面上的番剧名称处，红框会标出元素，指针旁会显示元素中的文字。确认文字正确后，点击红框中的元素。按 `Esc` 或点击鼠标右键可以取消选择。
+
+3. 编辑器会自动填入 XPath。看到 <Ui k="integration.editor.selectorRuleItem.matched" /> 和对应文字，就说明选对了元素。
+
+4. 如果标题中未包含季数或集数，展开 <Ui k="integrationPolicyPage.editor.seasonNumber" /> 或 <Ui k="integrationPolicyPage.editor.episodeNumber" />，用同样的方法选择对应元素。
+
+5. 查看顶部的 <Ui k="integrationPolicyPage.editor.matchResult" /> 栏，核对读出的番剧名称、季数和集数。以上面的 HTML 为例，这时显示的是“夏日渡口 第 2 季 第1集”。此时识别出的集数有误，下文将介绍如何用正则表达式修正。为实际播放页设置规则时，确认匹配结果无误后点击 <Ui k="common.save" />。
+
+6. 切换到另一集，再检查一次匹配结果。
+
+</Steps>
+
+<Shot name="automation-editor" alt="规则编辑器中的标题规则匹配到“夏日渡口”，顶部匹配结果显示“夏日渡口 第1季 第1集”" caption="在编辑器顶部核对识别结果。图中是另一个播放页，季数与上面的示例不同。" small />
+
+在上面的 HTML 示例中，扩展能正确读出第 2 季，但无法识别 `正在播放 3 / 12`，因此集数仍为 1。下面用正则表达式取出正确的集数。
+
+## 用正则表达式取出集数
+
+展开 <Ui k="integrationPolicyPage.editor.episodeNumber" />，点击 <Ui k="integrationPolicyPage.editor.regex" /> 旁的 <Ui k="integrationPolicyPage.editor.addRegex" />，在出现的输入框中填入：
+
+```text
+正在播放 (\d+)
+```
+
+扩展会提取第一个捕获组 `( )` 匹配到的内容。如果没有捕获组，扩展就会提取整段匹配结果。因此，请用括号括起匹配集数的部分。
+
+现在的匹配结果是“夏日渡口 第 2 季 第3集”。
+
+## 标题里有多余文字
+
+以标题 `正在播放：《夏日渡口》第二季 第3话` 为例。如果不使用正则表达式，扩展会把 `正在播放：《夏日渡口》` 当作番剧名称。
+
+在 <Ui k="integrationPolicyPage.editor.videoTitle" /> 下，点击 <Ui k="integrationPolicyPage.editor.regex" /> 旁的 <Ui k="integrationPolicyPage.editor.addRegex" />，在出现的输入框中填入以下正则表达式：
+
+```text wrap
+《(?<title>.+)》(?<season>第.+季) 第(?<episode>\d+)话
+```
+
+标题正则表达式必须包含名为 `title` 的捕获组，否则扩展会忽略这条表达式。
+
+| 捕获组 | 内容 | 是否必需 |
+| --- | --- | --- |
+| `title` | 番剧名称 | 必需 |
+| `season` | 季数 | 可选 |
+| `episode` | 集数 | 可选 |
+
+标题正则表达式匹配成功后，扩展只使用其中的捕获组，不再使用单独设置的季数和集数规则。如果没有 `episode` 捕获组，扩展会按第 1 集处理。请在这条表达式中为所有需要提取的信息设置捕获组。
+
+## 写更稳定的 XPath
+
+选择元素时，扩展会优先使用该元素的 `id`。如果该元素没有 `id`，扩展会使用离它最近且带有 `id` 的祖先元素来定位。如果祖先元素也没有 `id`，扩展就会从页面顶层生成完整路径，例如 `/html/body/div[2]/main/h1`。页面布局稍有变化，这类路径就容易失效。
+
+建议用 `class` 或其他属性定位元素。
+
+| XPath | 匹配内容 |
+| --- | --- |
+| `//h1[@class="show-name"]` | `class` 恰好为 `show-name` 的 `h1` 元素。 |
+| `//*[contains(@class, "show-name")]` | `class` 中包含 `show-name` 这段文字的元素。适合有多个类名的元素。 |
+| `//*[@id="title"]` | `id` 为 `title` 的元素。 |
+| `//title` | 浏览器标签页的标题。如果难以选中页面上的标题，可以尝试这种写法。 |
+
+## 规则细节
+
+- XPath 必须选中元素或节点，不能返回字符串。`concat(...)` 无法使用。
+- 如果一条 XPath 匹配到多个元素，扩展只取第一个。如果有多条 XPath，扩展会从上到下依次尝试，找到元素后就停止。扩展会优先尝试标有 <Ui k="integrationPolicyPage.editor.quick" /> 的规则。同一网站有两种播放页布局时，可以分别写一条规则。
+- 正则表达式区分大小写。多条表达式按顺序尝试。
+- 如果集数不符合扩展能识别的写法，所选元素的文字必须是纯数字，且数字前后不能有空格。否则，可以用 `(\d+)` 提取数字。
+- <Ui k="integration.editor.selectorRuleItem.matchedButEmpty" /> 表示找到了元素，但没有读到文字。请改选包含文字的元素。看到 <Ui k="integration.editor.selectorRuleItem.invalidXPath" />，请检查 XPath 拼写。
+- 扩展只读取页面本身的文字，无法读取内嵌框架（`iframe`）中的文字。
+- 元素中的文字发生变化后，扩展会重新读取。因此，切换剧集时，即使页面没有刷新，扩展也能重新匹配。
+- 匹配结果正确却找不到弹幕，见[匹配失败时](/docs/integration-policy/#匹配失败时)。
+- 要把规则分享给别人，见[分享码](/docs/mount-profile/#分享码)。
